@@ -790,6 +790,8 @@ body.low-power [data-anim],
 .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hl-hi-dot { fill: var(--hl-hi); stroke: none; }
+.hl-edge-dot { fill: var(--hl-edge); stroke: none; }
 
 /* Floating Deck Chrome (auto-hides after idle) */
 .deck-chrome {

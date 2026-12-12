@@ -53,6 +53,7 @@ Open or hand off `<deck-dir>/dist/index.html` with keyboard shortcut summary fro
 
 - [`references/design-tokens.json`](references/design-tokens.json) — **Read in Step 2.** SSOT Light/Dark palette, 4-tone hairline ramp, macaron accents, `1920×1080` projection type scales, and motion tokens.
 - [`references/slide-layouts.md`](references/slide-layouts.md) — **Read in Step 2.** 12 canonical hairline slide layouts (`L01`–`L12`), density caps, theme rhythm, and fragment template.
+- [`references/hairline-craft.md`](references/hairline-craft.md) — **Read in Step 2 when drawing bespoke 3D/2D visuals.** 5 Hairline craft rules paired with `scripts/hairline-kernel.mjs` (inset creases, 16:9 proportions, zero 2D clipart).
 - [`references/motion-recipes.md`](references/motion-recipes.md) — **Read in Step 3.** 11 content-semantic WAAPI motion recipes, `data-anim` hooks, `data-morph-id` FLIP protocol, and reduced-motion/low-power safety.
 - [`references/qa-checklist.md`](references/qa-checklist.md) — **Read in Step 4.** 10 binary pass/fail release gates paired with `scripts/verify-slides.mjs`.
 - [`references/presenter-and-export.md`](references/presenter-and-export.md) — **Read in Step 5.** Keyboard shortcuts, overview grid, speaker notes drawer, `?capture=1`, and vector PDF export.

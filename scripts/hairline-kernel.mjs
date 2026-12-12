@@ -1,12 +1,14 @@
 /**
  * vint-slides Hairline 3D Isometric Geometry Kernel (zero presets).
  *
- * Pure orthographic isometric math primitives inspired by @lucasmarkes/hairline:
- *   createCamera, fitCamera, proj, facing, rrect, circ, hull, prism,
- *   isoSlab, isoCylinder, poly, seg, openPath.
+ * Pure orthographic isometric math primitives following @lucasmarkes/hairline:
+ *   - Rule 09 (radius): outer rounded ring for silhouette + inset innerRing for dim top crease
+ *   - Rule 06 (honesty): painter's-algorithm opaque plate occlusion, guides behind plates
+ *   - Rule 04 (accent): bright outside (`hl-hi-plate`), dim inside (`hl-crease`)
  *
- * No canned icons or preset figures live here—compose a bespoke 3D hairline
- * SVG for each slide's specific concept using these primitives.
+ * Exports:
+ *   createCamera, fitCamera, proj, facing, rrect, rings, circ, hull, prism,
+ *   isoSlab, isoCylinder, isoDot, poly, seg, openPath.
  */
 
 const rad = (d) => (d * Math.PI) / 180;
@@ -16,8 +18,8 @@ export const poly = (pts) => "M" + pts.map((p) => `${r2(p[0])} ${r2(p[1])}`).joi
 export const seg = (a, b) => `M${r2(a[0])} ${r2(a[1])}L${r2(b[0])} ${r2(b[1])}`;
 export const openPath = (pts) => (pts.length < 2 ? "" : "M" + pts.map((p) => `${r2(p[0])} ${r2(p[1])}`).join("L"));
 
-/** Create orthographic isometric camera (azDeg=35..45, k=0.45..0.55, scale) */
-export function createCamera({ azDeg = 42, k = 0.5, scale = 1, ox = 0, oy = 0 } = {}) {
+/** Create orthographic isometric camera (default 2:1 view: azDeg=45, k=0.5) */
+export function createCamera({ azDeg = 45, k = 0.5, scale = 1, ox = 0, oy = 0 } = {}) {
   return { az: rad(azDeg), k, S: scale, ox, oy };
 }
 
@@ -50,7 +52,7 @@ export function fitCamera(C, pts3d, cx, cy) {
 }
 
 /** 3D rounded rectangle ring with outward normals (nu, nv) */
-export function rrect(u0, v0, u1, v1, r, n = 5) {
+export function rrect(u0, v0, u1, v1, r, n = 8) {
   r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
   const out = [];
   const corners = [
@@ -68,6 +70,18 @@ export function rrect(u0, v0, u1, v1, r, n = 5) {
     }
   }
   return out;
+}
+
+/**
+ * Paired outer + inset inner rings (Hairline Rule 09):
+ * outer ring defines the bright silhouette; inner ring inset by `inset` (1.2–2.0u)
+ * defines the subtle recessed top crease.
+ */
+export function rings(u0, v0, u1, v1, r = 5, inset = 1.4, n = 8) {
+  const b = Math.min(inset, Math.max(0, r * 0.45), (u1 - u0) * 0.12, (v1 - v0) * 0.12);
+  const outer = rrect(u0, v0, u1, v1, r, n);
+  const inner = b > 0.15 ? rrect(u0 + b, v0 + b, u1 - b, v1 - b, Math.max(0.5, r - b), n) : outer;
+  return { outer, inner };
 }
 
 /** 3D circular ring with outward normals */
@@ -127,7 +141,7 @@ function contiguousRun(ring, keep) {
   return out;
 }
 
-/** Extrude a 2D ring from z0 to z1 into silhouette hull + front top crease */
+/** Extrude a 2D ring from z0 to z1 into silhouette hull + inset front top crease */
 export function prism(P, frontFn, ring, innerRing, z0, z1) {
   const topPts = ringAt(P, ring, z1);
   const botPts = ringAt(P, ring, z0);
@@ -138,15 +152,17 @@ export function prism(P, frontFn, ring, innerRing, z0, z1) {
   return { sil, crease, topPoly };
 }
 
-/** Render a 3D rounded slab (plate / card / frame / layer) */
+/**
+ * Render a 3D rounded slab with authentic Hairline inset crease (Rule 09).
+ */
 export function isoSlab(P, frontFn, {
-  x0, y0, x1, y1, z0, z1, r = 6,
+  x0, y0, x1, y1, z0, z1, r = 5, inset = 1.4, steps = 8,
   silClass = "hl-sil",
   creaseClass = "hl-crease",
   topFill = null,
 } = {}) {
-  const ring = rrect(x0, y0, x1, y1, r, 5);
-  const { sil, crease, topPoly } = prism(P, frontFn, ring, ring, z0, z1);
+  const { outer, inner } = rings(x0, y0, x1, y1, r, inset, steps);
+  const { sil, crease, topPoly } = prism(P, frontFn, outer, inner, z0, z1);
   const parts = [`<path d="${sil}" class="${silClass}" />`];
   if (topFill) {
     parts.push(`<path d="${topPoly}" fill="${topFill}" stroke="none" />`);
@@ -157,15 +173,16 @@ export function isoSlab(P, frontFn, {
   return parts.join("\n");
 }
 
-/** Render a 3D isometric cylinder (puck / dial / node) */
+/** Render a 3D isometric cylinder with inset top crease */
 export function isoCylinder(P, frontFn, {
-  cx = 0, cy = 0, R = 20, z0 = 0, z1 = 16,
+  cx = 0, cy = 0, R = 16, z0 = 0, z1 = 10, inset = 1.2,
   silClass = "hl-sil",
   creaseClass = "hl-crease",
   topFill = null,
 } = {}) {
-  const ring = circ(R, 40, cx, cy);
-  const { sil, crease, topPoly } = prism(P, frontFn, ring, ring, z0, z1);
+  const outer = circ(R, 44, cx, cy);
+  const inner = circ(Math.max(1, R - inset), 44, cx, cy);
+  const { sil, crease, topPoly } = prism(P, frontFn, outer, inner, z0, z1);
   const parts = [`<path d="${sil}" class="${silClass}" />`];
   if (topFill) {
     parts.push(`<path d="${topPoly}" fill="${topFill}" stroke="none" />`);
@@ -174,4 +191,12 @@ export function isoCylinder(P, frontFn, {
     parts.push(`<path d="${crease}" class="${creaseClass}" />`);
   }
   return parts.join("\n");
+}
+
+/** Render a crisp projected isometric dot (elliptical indicator on a plane) */
+export function isoDot(C, P, x, y, z, radius = 1.8, cls = "hl-hi-dot") {
+  const [cx, cy] = P(x, y, z);
+  const rx = r2(radius * C.S);
+  const ry = r2(radius * C.S * C.k);
+  return `<ellipse cx="${r2(cx)}" cy="${r2(cy)}" rx="${rx}" ry="${ry}" class="${cls}" />`;
 }
