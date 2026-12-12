@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="vint-slides: light-first hairline HTML presentations with semantic WAAPI motion">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="var(--grid-dot)" />
+    </pattern>
+  </defs>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2;
+      --grid-dot: rgba(24, 24, 27, 0.075);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17);
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-text: #1D4ED8;
+      --emerald-fill: #ECFDF5; --emerald-text: #047857;
+      --amber-fill: #FFFBEB; --amber-text: #B45309;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329;
+        --grid-dot: rgba(255, 255, 255, 0.08);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22);
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-text: #93C5FD;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-text: #6EE7B7;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-text: #FDBA74;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329;
+      --grid-dot: rgba(255, 255, 255, 0.08);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22);
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-text: #93C5FD;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-text: #6EE7B7;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-text: #FDBA74;
+    }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-weight: 400; }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.04em; fill: var(--muted); }
+    .t-hero { font-size: 38px; font-weight: 500; letter-spacing: -0.025em; fill: var(--ink); }
+    .t-sub { font-size: 15px; font-weight: 400; fill: var(--body); }
+    .t-tag { font-size: 12px; font-weight: 500; }
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="959" height="399" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="398" rx="13.5" fill="url(#dot-grid)" />
+
+  <text x="56" y="76" class="t-mono">AGENT SKILL · 1920×1080 OFFLINE</text>
+  <text x="56" y="142" class="t-hero">vint-slides</text>
+  <text x="56" y="182" class="t-sub">Single-file hairline HTML presentations with</text>
+  <text x="56" y="206" class="t-sub">content-semantic WAAPI motion &amp; zero dependencies.</text>
+
+  <line x1="56" y1="242" x2="430" y2="242" stroke="var(--border-strong)" stroke-width="1" />
+
+  <rect x="56" y="268" width="136" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
+  <text x="124" y="287" text-anchor="middle" class="t-tag" fill="var(--blue-text)">11 WAAPI Recipes</text>
+
+  <rect x="204" y="268" width="136" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
+  <text x="272" y="287" text-anchor="middle" class="t-tag" fill="var(--emerald-text)">12 Locked Layouts</text>
+
+  <rect x="352" y="268" width="106" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
+  <text x="405" y="287" text-anchor="middle" class="t-tag" fill="var(--amber-text)">Vector PDF</text>
+
+  <text x="56" y="344" class="t-mono">npx skills add VintLin/vint-slides</text>
+
+  <g data-hairline-component="deck">
+<path d="M594.82 223.51L595.91 221.24L598.4 219.25L678.11 173.65L681.77 172.12L686.23 171.21L691.06 171.01L695.79 171.54L699.95 172.73L799.69 212.91L802.87 214.66L804.76 216.81L805.18 219.12L805.18 238.16L804.09 240.43L801.6 242.42L721.89 288.02L718.23 289.55L713.77 290.46L708.94 290.66L704.21 290.14L700.05 288.94L600.31 248.76L597.13 247.01L595.24 244.87L594.82 242.55Z" class="hl-sil" />
+<path d="M805.18 219.12L804.09 221.39L801.6 223.39L721.89 268.98L718.23 270.51L713.77 271.42L708.94 271.62L704.21 271.1L700.05 269.9L600.31 229.73L597.13 227.97L595.24 225.83" class="hl-crease" />
+<path d="M683.29 144.63L683.51 144.18L684.01 143.78L684.74 143.47L685.63 143.29L686.6 143.25L687.54 143.36L688.37 143.6L783.36 181.86L784 182.21L784.38 182.64L784.46 183.1L784.46 221.17L784.24 221.63L783.74 222.03L783.01 222.33L782.12 222.51L781.15 222.55L780.21 222.45L779.38 222.21L684.39 183.95L683.75 183.6L683.37 183.17L683.29 182.71Z" class="hl-sil" />
+<path d="M784.46 183.1L784.24 183.55L783.74 183.95L783.74 183.95L783.01 184.26L782.12 184.44L781.15 184.48L780.21 184.37L779.38 184.14L684.39 145.88L683.75 145.53L683.37 145.1" class="hl-crease" />
+<path d="M667.35 153.75L667.56 153.3L668.06 152.9L668.8 152.59L669.69 152.41L670.66 152.37L671.6 152.48L672.43 152.72L767.42 190.97L768.06 191.33L768.44 191.75L768.52 192.22L768.52 230.29L768.3 230.75L767.8 231.14L767.07 231.45L766.18 231.63L765.21 231.67L764.27 231.57L763.44 231.33L668.45 193.07L667.81 192.72L667.43 192.29L667.35 191.83Z" class="hl-sil" />
+<path d="M768.52 192.22L768.3 192.67L767.8 193.07L767.8 193.07L767.07 193.38L766.18 193.56L765.21 193.6L764.27 193.49L763.44 193.25L668.45 155L667.81 154.64L667.43 154.22" class="hl-crease" />
+<path d="M651.41 162.87L651.62 162.42L652.12 162.02L652.86 161.71L653.75 161.53L654.71 161.49L655.66 161.59L656.49 161.83L751.48 200.09L752.12 200.44L752.5 200.87L752.58 201.34L752.58 239.41L752.36 239.86L751.86 240.26L751.13 240.57L750.24 240.75L749.27 240.79L748.33 240.69L747.49 240.45L652.51 202.19L651.87 201.84L651.49 201.41L651.41 200.94Z" class="hl-sil" />
+<path d="M752.58 201.34L752.36 201.79L751.86 202.19L751.86 202.19L751.13 202.5L750.24 202.68L749.27 202.72L748.33 202.61L747.49 202.37L652.51 164.11L651.87 163.76L651.49 163.33" class="hl-crease" />
+<path d="M635.46 158.39L635.68 157.94L636.18 157.54L636.91 157.23L637.81 157.05L638.77 157.01L639.72 157.12L640.55 157.36L735.54 195.61L736.18 195.97L736.55 196.39L736.64 196.86L736.64 248.53L736.42 248.98L735.92 249.38L735.19 249.69L734.3 249.87L733.33 249.91L732.38 249.81L731.55 249.57L636.56 211.31L635.93 210.96L635.55 210.53L635.46 210.06Z" class="hl-hi-plate" />
+<path d="M735.92 197.71L735.19 198.02L734.3 198.2L733.33 198.24L732.38 198.13L731.55 197.89L636.56 159.64L635.93 159.28L635.55 158.86L635.46 158.39L635.68 157.94L636.18 157.54L636.18 157.54L636.91 157.23L637.81 157.05L638.77 157.01L639.72 157.12L640.55 157.36L735.54 195.61L736.18 195.97L736.55 196.39L736.64 196.86L736.42 197.31L735.92 197.71Z" fill="var(--blue-fill)" stroke="none" />
+<path d="M736.64 196.86L736.42 197.31L735.92 197.71L735.92 197.71L735.19 198.02L734.3 198.2L733.33 198.24L732.38 198.13L731.55 197.89L636.56 159.64L635.93 159.28L635.55 158.86" class="hl-crease" />
+<path d="M619.52 181.11L619.74 180.66L620.24 180.26L620.97 179.95L621.87 179.77L622.83 179.73L623.78 179.83L624.61 180.07L719.6 218.33L720.23 218.68L720.61 219.11L720.7 219.58L720.7 257.65L720.48 258.1L719.98 258.5L719.25 258.81L718.36 258.99L717.39 259.03L716.44 258.92L715.61 258.68L620.62 220.43L619.99 220.07L619.61 219.65L619.52 219.18Z" class="hl-sil" />
+<path d="M720.7 219.58L720.48 220.03L719.98 220.43L719.98 220.43L719.25 220.73L718.36 220.92L717.39 220.96L716.44 220.85L715.61 220.61L620.62 182.35L619.99 182L619.61 181.57" class="hl-crease" />
+</g>
+</svg>

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "vint-slides-design-tokens",
+  "version": "1.0.0",
+  "themeStrategy": "light-first",
+  "defaultTheme": "light",
+  "description": "SSOT design tokens for vint-slides: extends vint-ui-design & vint-draw hairline palette for a fixed 1920x1080 presentation stage with restrained semantic motion.",
+  "stage": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "padding": {
+      "speaker": { "x": 120, "top": 88, "bottom": 104 },
+      "reading": { "x": 96, "top": 72, "bottom": 92 }
+    },
+    "navSafeBottomPx": 72,
+    "maxConsecutiveSameTheme": 3
+  },
+  "radii": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "14px",
+    "xl": "16px",
+    "pill": "9999px"
+  },
+  "typography": {
+    "policy": "2-weight cap: 400 regular and 500 medium only. DM Mono is strictly 400. Hierarchy comes from scale, ink contrast, and negative space.",
+    "fontSans": "\"Inter Variable\", Inter, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontMono": "\"DM Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Monaco, Consolas, monospace",
+    "weights": {
+      "regular": 400,
+      "medium": 500
+    },
+    "scale": {
+      "speaker": {
+        "hero": { "size": "96px", "weight": 500, "lineHeight": 1.08, "letterSpacing": "-0.03em" },
+        "display": { "size": "68px", "weight": 500, "lineHeight": 1.14, "letterSpacing": "-0.025em" },
+        "title": { "size": "44px", "weight": 500, "lineHeight": 1.24, "letterSpacing": "-0.015em" },
+        "subtitle": { "size": "30px", "weight": 400, "lineHeight": 1.48, "letterSpacing": "-0.005em" },
+        "body": { "size": "26px", "weight": 400, "lineHeight": 1.58 },
+        "kpi": { "size": "156px", "weight": 400, "lineHeight": 1.0, "letterSpacing": "-0.04em" },
+        "meta": { "size": "17px", "weight": 400, "lineHeight": 1.35, "letterSpacing": "0.02em" },
+        "micro": { "size": "15px", "weight": 400, "lineHeight": 1.3, "letterSpacing": "0.04em" }
+      },
+      "reading": {
+        "hero": { "size": "72px", "weight": 500, "lineHeight": 1.12, "letterSpacing": "-0.025em" },
+        "display": { "size": "48px", "weight": 500, "lineHeight": 1.18, "letterSpacing": "-0.02em" },
+        "title": { "size": "32px", "weight": 500, "lineHeight": 1.28, "letterSpacing": "-0.01em" },
+        "subtitle": { "size": "24px", "weight": 400, "lineHeight": 1.48 },
+        "body": { "size": "21px", "weight": 400, "lineHeight": 1.55 },
+        "kpi": { "size": "112px", "weight": 400, "lineHeight": 1.02, "letterSpacing": "-0.035em" },
+        "meta": { "size": "16px", "weight": 400, "lineHeight": 1.35, "letterSpacing": "0.02em" },
+        "micro": { "size": "14px", "weight": 400, "lineHeight": 1.3, "letterSpacing": "0.04em" }
+      }
+    }
+  },
+  "motion": {
+    "policy": "GPU-composited properties only (transform/translate/scale, opacity, clip-path, stroke-dashoffset, border-color, color). Progressive enhancement via body.motion-ready. Instant settle in ?capture=1 and prefers-reduced-motion.",
+    "easing": {
+      "lift": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "page": "cubic-bezier(0.77, 0, 0.175, 1)",
+      "draw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "standard": "cubic-bezier(0.2, 0, 0.38, 0.9)",
+      "marker": "ease-out"
+    },
+    "durationMs": {
+      "fast": 160,
+      "surface": 220,
+      "element": 560,
+      "hero": 720,
+      "page": 680,
+      "midTrigger": 320,
+      "draw": 760,
+      "markerDraw": 700,
+      "morph": 580
+    },
+    "staggerMs": {
+      "tight": 65,
+      "base": 95,
+      "loose": 150,
+      "beat": 420
+    },
+    "distancePx": {
+      "sm": 10,
+      "md": 18,
+      "lg": 28
+    },
+    "recipes": [
+      "hero",
+      "cascade",
+      "split-mirror",
+      "stack-build",
+      "measure-up",
+      "bar-grow",
+      "pipeline",
+      "hairline-draw",
+      "matrix-wave",
+      "quote-beat",
+      "media-settle"
+    ]
+  },
+  "themes": {
+    "light": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "surfaceSubtle": "#F4F4F2",
+      "surfaceMuted": "#ECECE8",
+      "panel": "rgba(255, 255, 255, 0.84)",
+      "panelStrong": "rgba(255, 255, 255, 0.96)",
+      "ink": "#09090B",
+      "body": "#5C5C66",
+      "muted": "#71717A",
+      "subtle": "#A1A1AA",
+      "line": "rgba(9, 9, 11, 0.10)",
+      "lineStrong": "rgba(9, 9, 11, 0.20)",
+      "gridDot": "rgba(24, 24, 27, 0.08)",
+      "codeBlock": "#F4F4F2",
+      "marker": "#FFD43B",
+      "markerInk": "#09090B",
+      "hairline": {
+        "plate": "#FFFFFF",
+        "hi": "#232327",
+        "edge": "#A4A4AC",
+        "mid": "#C3C3C9",
+        "lo": "#E0E0E4",
+        "stroke": 1.0
+      },
+      "accents": {
+        "blue": { "fill": "#EFF6FF", "fillStrong": "#DBEAFE", "stroke": "#60A5FA", "solid": "#2563EB", "text": "#1D4ED8", "onSolid": "#FFFFFF" },
+        "amber": { "fill": "#FFFBEB", "fillStrong": "#FEF3C7", "stroke": "#F59E0B", "solid": "#D97706", "text": "#B45309", "onSolid": "#FFFFFF" },
+        "emerald": { "fill": "#ECFDF5", "fillStrong": "#D1FAE5", "stroke": "#34D399", "solid": "#059669", "text": "#047857", "onSolid": "#FFFFFF" },
+        "rose": { "fill": "#FFF1F2", "fillStrong": "#FFE4E6", "stroke": "#FB7185", "solid": "#E11D48", "text": "#BE123C", "onSolid": "#FFFFFF" },
+        "violet": { "fill": "#F5F3FF", "fillStrong": "#EDE9FE", "stroke": "#A78BFA", "solid": "#7C3AED", "text": "#6D28D9", "onSolid": "#FFFFFF" }
+      }
+    },
+    "dark": {
+      "bg": "#050505",
+      "surface": "#111113",
+      "surfaceSubtle": "#18181B",
+      "surfaceMuted": "#232329",
+      "panel": "rgba(17, 17, 19, 0.78)",
+      "panelStrong": "rgba(14, 14, 16, 0.94)",
+      "ink": "#F4F4F5",
+      "body": "#A1A1AA",
+      "muted": "#71717A",
+      "subtle": "#52525B",
+      "line": "rgba(255, 255, 255, 0.10)",
+      "lineStrong": "rgba(255, 255, 255, 0.20)",
+      "gridDot": "rgba(255, 255, 255, 0.08)",
+      "codeBlock": "#111113",
+      "marker": "#FFD43B",
+      "markerInk": "#18181B",
+      "hairline": {
+        "plate": "#111113",
+        "hi": "#D0D6E0",
+        "edge": "#5B5D64",
+        "mid": "#3E3E44",
+        "lo": "#29292D",
+        "stroke": 1.0
+      },
+      "accents": {
+        "blue": { "fill": "rgba(96, 165, 250, 0.16)", "fillStrong": "rgba(96, 165, 250, 0.24)", "stroke": "#60A5FA", "solid": "#3B82F6", "text": "#93C5FD", "onSolid": "#FFFFFF" },
+        "amber": { "fill": "rgba(251, 146, 60, 0.16)", "fillStrong": "rgba(251, 146, 60, 0.24)", "stroke": "#FB923C", "solid": "#F97316", "text": "#FDBA74", "onSolid": "#FFFFFF" },
+        "emerald": { "fill": "rgba(52, 211, 153, 0.15)", "fillStrong": "rgba(52, 211, 153, 0.23)", "stroke": "#34D399", "solid": "#10B981", "text": "#6EE7B7", "onSolid": "#FFFFFF" },
+        "rose": { "fill": "rgba(251, 113, 133, 0.16)", "fillStrong": "rgba(251, 113, 133, 0.24)", "stroke": "#FB7185", "solid": "#F43F5E", "text": "#FDA4AF", "onSolid": "#FFFFFF" },
+        "violet": { "fill": "rgba(167, 139, 250, 0.16)", "fillStrong": "rgba(167, 139, 250, 0.24)", "stroke": "#A78BFA", "solid": "#8B5CF6", "text": "#C4B5FD", "onSolid": "#FFFFFF" }
+      }
+    }
+  }
+}

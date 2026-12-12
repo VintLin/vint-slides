@@ -1,0 +1,34 @@
+<section class="slide" data-layout="L05" data-theme="light" data-recipe="stack-build" data-title="Three-Layer Architecture">
+  <header class="vs-header">
+    <div class="vs-kicker" data-anim="item">02 · ARCHITECTURE</div>
+    <h2 class="vs-display" data-anim="item">三层确定性构建流水线</h2>
+  </header>
+  <div style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr); gap: 40px; flex: 1; align-items: stretch;">
+    <div class="vs-stack">
+      <div class="vs-stack-layer" data-anim="stack-top" style="grid-template-columns: 200px minmax(0, 1fr);">
+        <div class="vs-mono" style="font-size: 20px; color: var(--muted);">01 · FRAGMENTS</div>
+        <div>
+          <h3 class="vs-card-title" style="font-size: 32px;">轻量分片编写</h3>
+          <p class="vs-card-body" style="margin-top: 6px;">只写 deck.json 与 s01..sNN.html。</p>
+        </div>
+      </div>
+      <div class="vs-stack-layer vs-tint-blue" data-anim="stack-mid" style="grid-template-columns: 200px minmax(0, 1fr);">
+        <div class="vs-mono" style="font-size: 20px; color: var(--blue-text);">02 · ASSEMBLER</div>
+        <div>
+          <h3 class="vs-card-title" style="font-size: 32px;">单文件零依赖装配</h3>
+          <p class="vs-card-body" style="margin-top: 6px;">注入 Tokens、WAAPI 引擎与 3D 线框。</p>
+        </div>
+      </div>
+      <div class="vs-stack-layer" data-anim="stack-bottom" style="grid-template-columns: 200px minmax(0, 1fr);">
+        <div class="vs-mono" style="font-size: 20px; color: var(--muted);">03 · VERIFIER</div>
+        <div>
+          <h3 class="vs-card-title" style="font-size: 32px;">无头 Chrome 自动验收</h3>
+          <p class="vs-card-body" style="margin-top: 6px;">检测溢出、安全线、字重并导出 PDF。</p>
+        </div>
+      </div>
+    </div>
+    <div class="vs-card" data-anim="item" style="justify-content: center; align-items: center; padding: 32px;">
+      <div class="vs-motif" data-anim="motif" data-motif="stack" data-accent="blue"></div>
+    </div>
+  </div>
+</section>
