@@ -29,7 +29,7 @@
 | 维度 | 规范与能力 | 文档入口 |
 | :--- | :--- | :--- |
 | **极细线视觉体系** | 浅色优先（`#FFFFFF`）+ 深色节奏页（`#050505`），严格 `400/500` 双字重，纯白 `1px` 线框卡与无边框马卡龙卡互斥（禁灰底卡） | [`references/design-tokens.json`](./references/design-tokens.json) |
-| **12 套锁定版式 + 3D 线框** | 固定 `1920×1080` 等比缩放舞台（`L01`–`L12`），一行 `<div data-motif="hub|stack|window|deck|matrix|database|block">` 自动生成 3D 极细线图案 | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`scripts/hairline-iso.mjs`](./scripts/hairline-iso.mjs) |
+| **12 套锁定版式 + 零预设几何内核** | 固定 `1920×1080` 等比缩放舞台（`L01`–`L12`），提供纯 3D 投影原语（`hairline-kernel.mjs`）按每页主题现画专属极细线图形，拒绝复用预设图库 | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`scripts/hairline-kernel.mjs`](./scripts/hairline-kernel.mjs) |
 | **11 种语义动效配方** | 内联零依赖 WAAPI 引擎（`hero`、`split-mirror`、`stack-build`、`measure-up`、`bar-grow`、`pipeline` 分步高亮、`hairline-draw` SVG 描边绘制、`matrix-wave`、`quote-beat`、`media-settle`、`cascade`）+ 跨页 `data-morph-id` FLIP 变形 | [`references/motion-recipes.md`](./references/motion-recipes.md) |
 | **分片组装与量化验收** | 只需编写轻量的 `slides/s01.html..sNN.html` 分片，脚本一键打包单文件 `index.html`，自动检测溢出/字重/安全线并导出矢量 PDF | [`scripts/build-deck.mjs`](./scripts/build-deck.mjs) · [`scripts/verify-slides.mjs`](./scripts/verify-slides.mjs) |
 

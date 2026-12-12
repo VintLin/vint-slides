@@ -29,7 +29,7 @@ An agent skill for building **single-file, offline-ready HTML presentation decks
 | Pillar | What It Enforces | Source |
 | :--- | :--- | :--- |
 | **Hairline Visual System** | Light-first (`#FFFFFF`) + Dark (`#050505`) rhythm, strict `400/500` 2-weight cap, pure `--surface` bordered cards vs borderless macaron tints (zero gray-filled cards) | [`references/design-tokens.json`](./references/design-tokens.json) |
-| **12 Locked Layouts + 3D Motifs** | Fixed `1920×1080` uniformly scaled stage (`L01`–`L12`) with declarative `<div data-motif="hub|stack|window|deck|matrix|database|block">` 3D hairline figures | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`scripts/hairline-iso.mjs`](./scripts/hairline-iso.mjs) |
+| **12 Locked Layouts + Bespoke Geometry** | Fixed `1920×1080` uniformly scaled stage (`L01`–`L12`) paired with pure 3D isometric math primitives (`hairline-kernel.mjs`) for topic-specific hairline figures (zero canned presets) | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`scripts/hairline-kernel.mjs`](./scripts/hairline-kernel.mjs) |
 | **11 Semantic Motion Recipes** | Inline zero-dep WAAPI runtime (`hero`, `split-mirror`, `stack-build`, `measure-up`, `bar-grow`, `pipeline`, `hairline-draw`, `matrix-wave`, `quote-beat`, `media-settle`, `cascade`) + `data-morph-id` FLIP | [`references/motion-recipes.md`](./references/motion-recipes.md) |
 | **Fragment Assembly & QA** | Author compact `slides/s01.html..sNN.html` fragments, assemble into one `index.html`, verify geometry/weights/overflow via local Chrome, export 16:9 vector PDF | [`scripts/build-deck.mjs`](./scripts/build-deck.mjs) · [`scripts/verify-slides.mjs`](./scripts/verify-slides.mjs) |
 

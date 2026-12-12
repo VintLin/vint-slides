@@ -13,43 +13,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  hairlineBlock,
-  hairlineDatabase,
-  hairlineDeck,
-  hairlineHub,
-  hairlineMatrix,
-  hairlineStack,
-  hairlineWindow,
-} from "./hairline-iso.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKENS_PATH = path.resolve(__dirname, "../references/design-tokens.json");
-
-const MOTIF_MAP = {
-  hub: (o) => hairlineHub({ cx: 220, cy: 170, scale: o.scale ?? 1.55, accent: o.accent || "blue" }),
-  matrix: (o) => hairlineMatrix({ cx: 220, cy: 170, scale: o.scale ?? 1.9, cols: 4, rows: 3, active: [1, 4, 6, 9] }),
-  stack: (o) => hairlineStack({ cx: 220, cy: 170, scale: o.scale ?? 2.35, layers: 4, topAccent: o.accent || "blue" }),
-  window: (o) => hairlineWindow({ cx: 220, cy: 170, scale: o.scale ?? 2.3, accent: o.accent || "emerald" }),
-  deck: (o) => hairlineDeck({ cx: 220, cy: 170, scale: o.scale ?? 1.9, accent: o.accent || "blue" }),
-  database: (o) => hairlineDatabase({ cx: 220, cy: 170, scale: o.scale ?? 2.3, accent: o.accent || "amber" }),
-  block: (o) => hairlineBlock({ cx: 220, cy: 170, scale: o.scale ?? 3.2, accent: o.accent || "rose" }),
-};
-
-function hydrateMotifs(html) {
-  return html.replace(
-    /<div\b([^>]*\bdata-motif="([^"]+)"[^>]*)>\s*<\/div>/gi,
-    (match, attrs, motifName) => {
-      const fn = MOTIF_MAP[motifName.toLowerCase()];
-      if (!fn) return match;
-      const accent = (attrs.match(/\bdata-accent="([^"]+)"/i) || [])[1] || "blue";
-      const scaleAttr = (attrs.match(/\bdata-scale="([^"]+)"/i) || [])[1];
-      const scale = scaleAttr ? Number(scaleAttr) : undefined;
-      const g = fn({ accent, scale });
-      return `<div${attrs}><svg class="vs-motif-svg" viewBox="0 0 440 340" fill="none" role="img" aria-label="${escapeHtml(motifName)} hairline motif">${g}</svg></div>`;
-    }
-  );
-}
 
 function parseArgs(argv) {
   let deckDir = null;
@@ -159,9 +125,6 @@ function loadSlides(deckDir, deckMeta) {
       scopedStyles.push(`/* ${file} */\n${scopeCss(css.trim(), slideNum)}`);
       return "";
     }).trim();
-
-    // Hydrate declarative <div data-motif="..."> into 3D vint-draw hairline SVGs
-    raw = hydrateMotifs(raw);
 
     if (!/^<section\b/i.test(raw)) {
       raw = `<section class="slide" data-layout="L03" data-theme="${deckMeta.defaultTheme || "light"}" data-recipe="cascade">\n${raw}\n</section>`;

@@ -26,11 +26,10 @@ Choose one density mode in `deck.json` (`"density": "speaker" | "reading"`):
    - Cover (`L01`) hero title: ≤ 10 Chinese chars (or ≤ 5 English words); subtitle ≤ 18 chars; **zero** prose paragraphs.
    - Card body: **1 crisp phrase (≤ 18 Chinese chars / ≤ 12 English words)**. Main nodes per slide ≤ 5; whitespace ≥ 30%.
    - Never leave a half-screen empty void next to text—pair headlines with a `vint-draw` 3D hairline motif, inline SVG diagram, keycap strip (`.vs-kbd-row`), or real screenshot.
-3. **Built-in `vint-draw` 3D Hairline Motifs**:
-   Embed crisp, zero-text isometric hairline figures directly on transparent canvas or a pure `--surface` `.vs-card` (never wrap in fake macOS `○○○` browser chrome or gray topbars):
-   ```html
-   <div class="vs-motif" data-anim="motif" data-motif="hub|stack|window|deck|matrix|database|block" data-accent="blue"></div>
-   ```
+3. **Zero canned presets — bespoke hairline visuals (`One figure, one idea`)**:
+   Do NOT stamp reusable icon presets across slides. For every slide that needs a visual anchor, either:
+   - Author a bespoke **2D hairline SVG** inline (`1px` stroke, `--hl-*` + `--*-fill` tokens, `data-anim="draw"`), OR
+   - Compose a **topic-specific 3D isometric SVG** using the pure geometry primitives in `scripts/hairline-kernel.mjs` (`createCamera`, `fitCamera`, `proj`, `facing`, `isoSlab`, `isoCylinder`, `openPath`, `seg`) and inline the resulting `<svg class="vs-motif-svg">` directly on transparent canvas or a pure `--surface` `.vs-card` (never wrap in fake macOS `○○○` browser chrome or gray topbars).
 4. **Card fill/stroke mutual exclusion & no gray cards** *(reused from `vint-draw/references/hairline-motifs.md`)*:
    Every `.vs-card` uses **either** pure `--surface` (`#FFFFFF` Light / `#111113` Dark) + `1px solid var(--line-strong)` **or** a borderless macaron tint (`.vs-tint-blue`, `.vs-tint-emerald`, `.vs-tint-amber`, `.vs-tint-rose`, `.vs-tint-violet`). **Zero gray-filled cards** and **zero tinted fill + border**.
 5. **Sibling & multi-column alignment**:
@@ -48,7 +47,7 @@ Each slide fragment lives in `slides/sNN.html` and wraps its markup in a single 
 
 ### `L01` — Landing Cover (`hero`)
 - **Use**: Deck title slide. Never leave the right half as an empty void.
-- **Structure**: Top `.vs-meta-bar` (brand + format) → `.vs-hero-split`: left `.vs-hero-copy` (short `.vs-hero-title` + `1px` `.vs-rule` + 1-line micro-subtitle, no decorative English pills above Chinese titles) + right `.vs-hero-visual` (large transparent-plate `vint-draw` 3D motif `data-motif="hub"`) → bottom `.vs-index-rail` (3 short metadata anchors).
+- **Structure**: Top `.vs-meta-bar` (brand + format) → `.vs-hero-split`: left `.vs-hero-copy` (short `.vs-hero-title` + `1px` `.vs-rule` + 1-line micro-subtitle, no decorative English pills above Chinese titles) + right `.vs-hero-visual` (bespoke transparent-plate 2D/3D hairline figure composed for the deck's topic via `scripts/hairline-kernel.mjs`) → bottom `.vs-index-rail` (3 short metadata anchors).
 - **Recipe**: `data-recipe="hero"`.
 
 ### `L02` — Chapter Divider (`hero`)
