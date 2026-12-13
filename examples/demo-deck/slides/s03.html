@@ -1,9 +1,9 @@
 <section class="slide" data-layout="L05" data-theme="light" data-recipe="stack-build" data-title="Three-Layer Architecture">
   <header class="vs-header">
-    <div class="vs-kicker" data-anim="item">02 · ARCHITECTURE</div>
+    <div class="vs-kicker" data-anim="item">02 · ARCHITECTURE · HOVER TO EXPLODE</div>
     <h2 class="vs-display" data-anim="item">三层确定性构建流水线</h2>
   </header>
-  <div style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr); gap: 40px; flex: 1; align-items: stretch;">
+  <div style="display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.78fr); gap: 40px; flex: 1; align-items: stretch;">
     <div class="vs-stack">
       <div class="vs-stack-layer" data-anim="stack-top" style="grid-template-columns: 200px minmax(0, 1fr);">
         <div class="vs-mono" style="font-size: 20px; color: var(--muted);">01 · FRAGMENTS</div>
@@ -16,7 +16,7 @@
         <div class="vs-mono" style="font-size: 20px; color: var(--blue-text);">02 · ASSEMBLER</div>
         <div>
           <h3 class="vs-card-title" style="font-size: 32px;">单文件零依赖装配</h3>
-          <p class="vs-card-body" style="margin-top: 6px;">注入 Tokens、WAAPI 引擎与打印样式。</p>
+          <p class="vs-card-body" style="margin-top: 6px;">内联 Tokens、VintHairline 与 WAAPI。</p>
         </div>
       </div>
       <div class="vs-stack-layer" data-anim="stack-bottom" style="grid-template-columns: 200px minmax(0, 1fr);">
@@ -27,26 +27,153 @@
         </div>
       </div>
     </div>
-    <div class="vs-card" data-anim="item" style="justify-content: center; align-items: center; padding: 32px;">
-      <div class="vs-motif" data-anim="motif">
-        <svg class="vs-motif-svg" viewBox="0 0 420 380" fill="none" role="img" aria-label="Three-tier compiler optical stack">
-          <g><path d="M67.14 239.4L67.48 237.67L68.49 236.01L70.13 234.48L72.33 233.14L155.76 191.42L158.45 190.32L161.51 189.5L164.83 189L168.28 188.83L171.73 189L175.05 189.5L178.11 190.32L180.8 191.42L347.67 274.86L349.87 276.2L351.51 277.73L352.52 279.39L352.86 281.12L352.86 290.06L352.52 291.78L351.51 293.44L349.87 294.97L347.67 296.32L264.24 338.03L261.55 339.14L258.49 339.95L255.17 340.46L251.72 340.63L248.27 340.46L244.95 339.95L241.89 339.14L239.2 338.03L72.33 254.6L70.13 253.26L68.49 251.73L67.48 250.06L67.14 248.34Z" class="hl-lo-plate" />
-<path d="M348.14 281.12L347.89 282.38L347.15 283.6L345.95 284.72L344.34 285.71L260.9 327.42L258.93 328.23L256.69 328.83L254.25 329.2L251.72 329.33L249.19 329.2L246.75 328.83L244.51 328.23L242.54 327.42L75.66 243.99L74.05 243L72.85 241.88L72.11 240.66L71.86 239.4" class="hl-lo-line" />
-<path d="M176.62 210.19L176.62 91.4" class="hl-lo-line" stroke-dasharray="3 3" />
-<path d="M310.13 276.94L310.13 158.15" class="hl-lo-line" stroke-dasharray="3 3" />
-<path d="M109.87 243.57L109.87 124.77" class="hl-lo-line" stroke-dasharray="3 3" />
-<path d="M243.38 310.32L243.38 191.52" class="hl-lo-line" stroke-dasharray="3 3" />
-<path d="M79.05 177.61L79.36 176.03L80.28 174.51L81.78 173.11L83.8 171.88L160.98 133.29L163.44 132.28L166.24 131.53L169.29 131.07L172.45 130.91L175.62 131.07L178.66 131.53L181.47 132.28L183.93 133.29L336.2 209.42L338.22 210.65L339.72 212.06L340.64 213.58L340.95 215.16L340.95 226.66L340.64 228.24L339.72 229.76L338.22 231.16L336.2 232.39L259.02 270.98L256.56 271.99L253.76 272.74L250.71 273.2L247.55 273.36L244.38 273.2L241.34 272.74L238.53 271.99L236.07 270.98L83.8 194.85L81.78 193.62L80.28 192.21L79.36 190.69L79.05 189.11Z" class="hl-hi-plate" />
-<path d="M259.02 259.49L256.56 260.5L253.76 261.25L250.71 261.71L247.55 261.86L244.38 261.71L241.34 261.25L238.53 260.5L236.07 259.49L83.8 183.35L81.78 182.12L80.28 180.72L79.36 179.2L79.05 177.61L79.36 176.03L80.28 174.51L81.78 173.11L83.8 171.88L160.98 133.29L163.44 132.28L166.24 131.53L169.29 131.07L172.45 130.91L175.62 131.07L178.66 131.53L181.47 132.28L183.93 133.29L336.2 209.42L338.22 210.65L339.72 212.06L340.64 213.58L340.95 215.16L340.64 216.74L339.72 218.27L338.22 219.67L336.2 220.9Z" fill="var(--blue-fill)" stroke="none" />
-<path d="M336.23 215.16L336.01 216.28L335.36 217.36L334.29 218.36L332.86 219.23L255.68 257.82L253.94 258.53L251.95 259.07L249.79 259.39L247.55 259.5L245.3 259.39L243.14 259.07L241.16 258.53L239.41 257.82L87.14 181.68L85.71 180.81L84.64 179.81L83.99 178.74L83.77 177.61" class="hl-edge-line" />
-<path d="M101.63 109.23L101.83 108.23L102.42 107.26L103.37 106.36L104.66 105.58L148.46 83.68L150.03 83.04L151.81 82.56L153.75 82.27L155.76 82.17L157.78 82.27L159.72 82.56L161.5 83.04L163.07 83.68L198.53 101.41L199.81 102.19L200.77 103.08L201.35 104.05L201.55 105.06L201.55 112.72L201.35 113.73L200.77 114.7L199.81 115.59L198.53 116.38L154.72 138.28L153.16 138.92L151.37 139.4L149.44 139.69L147.42 139.79L145.41 139.69L143.47 139.4L141.68 138.92L140.12 138.28L104.66 120.55L103.37 119.76L102.42 118.87L101.83 117.9L101.63 116.9Z" class="hl-sil" />
-<path d="M198.31 105.06L198.17 105.75L197.77 106.41L197.11 107.03L196.23 107.56L152.43 129.47L151.35 129.91L150.13 130.23L148.8 130.43L147.42 130.5L146.04 130.43L144.71 130.23L143.49 129.91L142.41 129.47L106.95 111.74L106.07 111.2L105.42 110.59L105.02 109.92L104.88 109.23" class="hl-crease" />
-<path d="M160.04 138.44L160.24 137.43L160.83 136.46L161.78 135.57L163.07 134.79L206.87 112.88L208.44 112.24L210.22 111.76L212.16 111.47L214.17 111.37L216.19 111.47L218.12 111.76L219.91 112.24L221.47 112.88L256.93 130.61L258.22 131.4L259.17 132.29L259.76 133.26L259.96 134.26L259.96 141.93L259.76 142.94L259.17 143.9L258.22 144.8L256.93 145.58L213.13 167.48L211.56 168.12L209.78 168.6L207.84 168.89L205.83 168.99L203.81 168.89L201.88 168.6L200.09 168.12L198.53 167.48L163.07 149.75L161.78 148.97L160.83 148.08L160.24 147.11L160.04 146.1Z" class="hl-sil" />
-<path d="M256.71 134.26L256.58 134.95L256.17 135.62L255.52 136.23L254.64 136.77L210.83 158.67L209.76 159.11L208.54 159.44L207.21 159.64L205.83 159.71L204.45 159.64L203.12 159.44L201.89 159.11L200.82 158.67L165.36 140.94L164.48 140.4L163.83 139.79L163.42 139.13L163.29 138.44" class="hl-crease" />
-<path d="M218.45 167.64L218.65 166.63L219.23 165.66L220.19 164.77L221.47 163.99L265.28 142.09L266.84 141.44L268.63 140.97L270.56 140.67L272.58 140.57L274.59 140.67L276.53 140.97L278.32 141.44L279.88 142.09L315.34 159.82L316.63 160.6L317.58 161.49L318.17 162.46L318.37 163.47L318.37 171.13L318.17 172.14L317.58 173.11L316.63 174L315.34 174.78L271.54 196.68L269.97 197.33L268.19 197.8L266.25 198.1L264.24 198.2L262.22 198.1L260.28 197.8L258.5 197.33L256.93 196.68L221.47 178.95L220.19 178.17L219.23 177.28L218.65 176.31L218.45 175.3Z" class="hl-sil" />
-<path d="M315.12 163.47L314.98 164.16L314.58 164.82L313.93 165.43L313.05 165.97L269.24 187.87L268.17 188.31L266.94 188.64L265.62 188.84L264.24 188.91L262.85 188.84L261.53 188.64L260.3 188.31L259.23 187.87L223.77 170.14L222.89 169.61L222.23 168.99L221.83 168.33L221.69 167.64" class="hl-crease" /></g>
-        </svg>
-      </div>
+    <div class="vs-card" data-anim="item" style="justify-content: center; align-items: center; padding: 24px;">
+      <div id="fig-compiler" class="vs-motif" data-anim="motif" style="cursor: ew-resize;"></div>
     </div>
   </div>
+  <script type="vint-figure">
+    window.VintHairline.mount("#fig-compiler", { width: 420, height: 420, label: "Exploded 3-tier optical compiler chassis" }, ({ svg, host, HL, isStatic }) => {
+      const { Cam, fit, proj, facing, rings, prism, rrect, poly, seg, mk, r2, clamp, spring, stepS } = HL;
+
+      // Concept: Precision 3-tier optical compiler — recessed calibration base (with 4 corner pins),
+      // floating assembler chassis (with recessed optical channel), and 3 staggered top fragment slides.
+      // Motion: enter() springs open along Z; pointer X scrubs explosion gap, pointer Y selects active tier.
+      const C = Cam(45, 0.5, 2.75);
+      fit(C, [[-48, -30, 0], [48, 30, 74]], 210, 224);
+      const P = proj(C), front = facing(C);
+
+      const g = mk("g", {}, svg);
+      const baseOuter = rings(-46, -28, 46, 28, 6, 1.6, 8);
+      const midOuter = rings(-42, -25, 42, 25, 5.5, 1.5, 8);
+      const frags = [
+        rings(-40, -14, -16, 14, 3.5, 1.1, 6),
+        rings(-12, -14, 12, 14, 3.5, 1.1, 6),
+        rings(16, -14, 40, 14, 3.5, 1.1, 6),
+      ];
+
+      // Layer 0 (Bottom): Verifier calibration base
+      const bSil = mk("path", { class: "hl-sil" }, g);
+      const bCrease = mk("path", { class: "hl-lo-line" }, g);
+      const bGrid = mk("path", { class: "hl-lo-line", "stroke-dasharray": "3 3" }, g);
+      const pins = [[-34, -18], [34, -18], [-34, 18], [34, 18]].map(() =>
+        mk("ellipse", { rx: r2(1.4 * C.S), ry: r2(1.4 * C.S * C.k), class: "hl-edge-dot" }, g)
+      );
+
+      // Vertical optical alignment beams (drawn behind upper tiers, Rule 06)
+      const beams = [[-34, -18], [34, -18], [-34, 18], [34, 18]].map(() =>
+        mk("path", { class: "hl-lo-line", "stroke-dasharray": "3 3" }, g)
+      );
+
+      // Layer 1 (Middle): Assembler chassis
+      const mSil = mk("path", { class: "hl-hi-plate" }, g);
+      const mFill = mk("path", { fill: "var(--blue-fill)", stroke: "none" }, g);
+      const mCrease = mk("path", { class: "hl-edge-line" }, g);
+      const mSlot1 = mk("path", { class: "hl-edge-line" }, g);
+      const mSlot2 = mk("path", { class: "hl-lo-line" }, g);
+
+      // Layer 2 (Top): 3 fragment slides
+      const fEls = frags.map(() => ({
+        sil: mk("path", { class: "hl-sil" }, g),
+        fill: mk("path", { fill: "var(--emerald-fill)", stroke: "none", opacity: "0" }, g),
+        crease: mk("path", { class: "hl-crease" }, g),
+        line: mk("path", { class: "hl-lo-line" }, g),
+      }));
+
+      const gapS = spring(1.0);
+      let activeTier = 1; // 0 = bottom, 1 = mid, 2 = top
+      let rafId = 0, lastTime = 0;
+
+      const flatRect = (x0, y0, x1, y1, z, r = 2) => poly(rrect(x0, y0, x1, y1, r, 5).map((q) => P(q.u, q.v, z)));
+
+      function render() {
+        const gap = Math.max(0.15, gapS.x);
+        const zMid = 4 + 22 * gap;
+        const zTop = 8 + 46 * gap;
+
+        // Bottom base
+        const bp = prism(P, front, baseOuter.outer, baseOuter.inner, 0, 3.6);
+        bSil.setAttribute("d", bp.sil);
+        bSil.setAttribute("class", activeTier === 0 ? "hl-hi-plate" : "hl-lo-plate");
+        bCrease.setAttribute("d", bp.crease);
+        bGrid.setAttribute("d", flatRect(-34, -18, 34, 18, 3.7, 2.5));
+        [[-34, -18], [34, -18], [-34, 18], [34, 18]].forEach(([px, py], i) => {
+          const [cx, cy] = P(px, py, 3.8);
+          pins[i].setAttribute("cx", r2(cx));
+          pins[i].setAttribute("cy", r2(cy));
+          pins[i].setAttribute("class", activeTier === 0 ? "hl-hi-dot" : "hl-edge-dot");
+          beams[i].setAttribute("d", seg(P(px, py, 3.8), P(px, py, zTop)));
+        });
+
+        // Middle assembler
+        const mp = prism(P, front, midOuter.outer, midOuter.inner, zMid, zMid + 4.4);
+        mSil.setAttribute("d", mp.sil);
+        mSil.setAttribute("class", activeTier === 1 ? "hl-hi-plate" : "hl-sil");
+        mFill.setAttribute("d", mp.topPoly);
+        mFill.setAttribute("opacity", activeTier === 1 ? "1" : "0.35");
+        mCrease.setAttribute("d", mp.crease);
+        mSlot1.setAttribute("d", seg(P(-30, -8, zMid + 4.5), P(18, -8, zMid + 4.5)));
+        mSlot2.setAttribute("d", seg(P(-30, 4, zMid + 4.5), P(30, 4, zMid + 4.5)));
+
+        // Top 3 fragment tiles
+        frags.forEach((rg, i) => {
+          const lift = activeTier === 2 ? (i === 1 ? 4.5 : 1.5) : 0;
+          const fp = prism(P, front, rg.outer, rg.inner, zTop + lift, zTop + lift + 3.0);
+          fEls[i].sil.setAttribute("d", fp.sil);
+          fEls[i].sil.setAttribute("class", activeTier === 2 ? "hl-hi-plate" : "hl-sil");
+          fEls[i].fill.setAttribute("d", fp.topPoly);
+          fEls[i].fill.setAttribute("opacity", activeTier === 2 && i === 1 ? "1" : "0");
+          fEls[i].crease.setAttribute("d", fp.crease);
+          const x0 = -35 + i * 28;
+          fEls[i].line.setAttribute("d", seg(P(x0, -4, zTop + lift + 3.1), P(x0 + 14, -4, zTop + lift + 3.1)));
+        });
+      }
+
+      function tick(now) {
+        rafId = 0;
+        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+        lastTime = now;
+        const done = stepS(gapS, dt, 100, 18);
+        render();
+        if (!done) rafId = requestAnimationFrame(tick);
+        else lastTime = 0;
+      }
+
+      function wake() {
+        if (isStatic()) { render(); return; }
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      host.addEventListener("pointermove", (e) => {
+        if (isStatic()) return;
+        const rect = host.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const rx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+        const ry = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+        gapS.t = 0.5 + rx * 0.82;
+        activeTier = ry < 0.35 ? 2 : ry < 0.68 ? 1 : 0;
+        wake();
+      });
+      host.addEventListener("pointerleave", () => {
+        if (isStatic()) return;
+        gapS.t = 1.0;
+        activeTier = 1;
+        wake();
+      });
+
+      return {
+        enter() {
+          gapS.x = 0.22; gapS.v = 0; gapS.t = 1.0;
+          activeTier = 1;
+          render();
+          wake();
+        },
+        rest() {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          gapS.x = 1.0; gapS.t = 1.0; gapS.v = 0;
+          activeTier = 1;
+          render();
+        },
+      };
+    });
+  </script>
 </section>

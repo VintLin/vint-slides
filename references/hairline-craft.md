@@ -1,22 +1,48 @@
-# Hairline Visual Craft Rules (Zero-Preset Standard)
+# Hairline Visual Craft & 3-Track Architecture
 
-Adapted from `@lucasmarkes/hairline` (`rules.md`) and `vint-draw` so bespoke, non-preset slide visuals maintain architectural precision instead of degrading into flat clipart.
+To avoid both "canned icon recycling" and "bare rounded blocks", `vint-slides` splits slide visuals into **3 distinct tracks**—each using the right tool for its job.
 
-## The 5 Non-Negotiable Craft Rules
+## The 3-Track Visual Split
 
-1. **Bright outside, dim inside (`inset crease`, Rule 09)**:
-   - Every 3D solid is built from paired `rings(x0, y0, x1, y1, r, inset)` via `scripts/hairline-kernel.mjs`: the outer rounded ring draws the silhouette (`hl-sil` or `hl-hi-plate`), while the **inset inner ring** (`1.2–1.8u` inside) draws a single dim front crease (`hl-crease` / `hl-lo-line`).
-   - Never draw 12-edge wireframe boxes or sharp 90° corners on 3D solids.
-2. **Stroke hierarchy is the highlight (Rule 04)**:
-   - Express focal emphasis by elevating **one** primary silhouette from `hl-sil` (`--hl-edge`) to `hl-hi-plate` (`--hl-hi`)—with optional subtle single-hue `--*-fill` tint on its top face.
-   - **Never** draw heavy solid black slabs (`fill="var(--ink)"`), dark bricks stacked on top of tinted fills, or neon gradients.
-3. **Zero cheap 2D clipart icons**:
-   - Do not replace architectural visuals with hastily hand-coded 2D `<rect>` + `<path>` icons (checkmarks, generic play triangles, stacked bars).
-   - Use **2D hairline SVG** only for real structured diagrams (flowcharts, architecture graphs, state machines with connectors like `L09`). For conceptual/object illustrations (`L01`, `L04`, `L05`, `L07`, `L08`), build **true orthographic isometric 3D solids** using `Cam(45, 0.5)` from `scripts/hairline-kernel.mjs`.
-4. **Honest proportions & painter's-algorithm occlusion (Rule 06)**:
-   - Draw back-to-front so opaque plates (`fill: var(--hl-plate)`) cleanly occlude elements behind them.
-   - Respect real object aspect ratios: a slide plate is **`16:9`** (e.g., `48 × 27` or `80 × 45`), never a chunky `32 × 30` square; thin plates stay thin (`2.0–3.2u` tall) so stacked layers breathe.
-   - Place dashed guides and alignment beams **behind** the plates they support.
-5. **Composed rest pose & visual inspection (Rule 05)**:
-   - Never leave a figure as a flat, uniform row of identical blocks. Give the focal element an intentional lift, step, or offset, and keep total primitives lean (`8–18` crisp paths per figure).
-   - Always render PNGs via `verify-slides.mjs --render` and **visually inspect** every custom graphic before finishing.
+| Track | Role & Quota | Engine | Motion |
+| :--- | :--- | :--- | :--- |
+| **Track A · Live 3D Hairline Object** | **1–3 hero/anchor slides per deck** (Cover, Core Concept, Closing). Never force onto every slide. | Inline browser `window.VintHairline` (`<script type="vint-figure">`) | Live 60fps `spring` / `tween` 3D Z-explosion, riffling, scrubbing on slide `enter()` + live pointer hover; auto-sleeps at rest. |
+| **Track B · `vint-draw` Semantic Diagram** | **2–4 explanatory slides** (Architecture, Flow, Comparison, Pipeline). | Inline labeled 2D hairline SVG (`1px` strokes, nodes, connectors, real data samples) | `data-anim="draw"` (`stroke-dashoffset`) + `pipeline` step-by-step illumination. |
+| **Track C · Editorial Typography & Data** | Remaining slides (Quotes, KPIs, Tables, Real Screenshots). | Pure HTML/CSS + `data-media-slot` | `bar-grow`, `measure-up`, `quote-beat`, `media-settle`. |
+
+---
+
+## Track A Concept Gate (Mandatory Before Coding Any 3D Figure)
+
+Adapted from `@lucasmarkes/hairline` (`concepts.md` & `rules.md`):
+
+> *"A part with no real object features is a rounded block, and a row of rounded blocks is nothing in particular."*
+
+Before writing a `<script type="vint-figure">`, lock a 1-line concept with **3 required elements**:
+1. **Physical object**: Something you could put on a desk (e.g., a hollow light-table slide tray, an exploded 3-tier optical chassis, a slotted projector carousel).
+2. **2–3 unmistakable physical features**: Recessed walls (`far`/`near` occlusion), rim thickness, beveled index tabs, leaning tilt (`-12°`), alignment guide pins, finger-pull notch, or floor seams—never bare blocks on a flat slab.
+3. **1 motion variable**: What animates on `enter()` and responds to pointer hover (e.g., card riffle angle + lift, explosion Z-gap, active slide focus).
+
+### Mounting a Live 3D Figure in `slides/sNN.html`
+
+```html
+<div id="fig-cover" class="vs-motif" data-anim="motif"></div>
+<script type="vint-figure">
+window.VintHairline.mount("#fig-cover", { width: 460, height: 340, label: "Light-table slide deck" }, ({ svg, host, HL }) => {
+  // Build SVG elements with HL.Cam, HL.fit, HL.proj, HL.rings, HL.prism, HL.fillet, HL.mk
+  // Drive live 3D motion with HL.spring / HL.stepS or HL.tween / HL.tset / HL.tval
+  return {
+    enter() { /* trigger 3D entrance choreography */ },
+    rest()  { /* snap to poised rest composition for capture/reduced-motion */ },
+  };
+});
+</script>
+```
+
+## The 5 Non-Negotiable Visual Rules
+
+1. **Bright outside, dim inside (`inset crease`, Rule 09)**: Use `HL.rings(x0, y0, x1, y1, r, inset)` so the outer ring draws the silhouette (`hl-sil` / `hl-hi-plate`) and the inset inner ring draws a single dim front crease (`hl-crease`).
+2. **Single `hi` stroke accent (Rule 04)**: Elevate one active element to `hl-hi-plate` (plus optional subtle `--*-fill` tint). Never draw heavy solid black slabs or dark bricks on top of colored fills.
+3. **Zero cheap 2D clipart**: Never put tiny unlabelled 2D checkmarks or generic play-triangle icons inside big cards. Use Track B `vint-draw` labeled diagrams for logic, or Track A crafted 3D objects for focal slides.
+4. **Honest occlusion & 16:9 proportions (Rule 06)**: Paint back-to-front (`far` tray walls → interior parts → `near` front wall); keep slide plates true `16:9` and wafer-thin (`2–3u`).
+5. **Dual-state inspection**: Always inspect rendered PNGs via `verify-slides.mjs --render` AND test live hover/entrance motion in a browser.

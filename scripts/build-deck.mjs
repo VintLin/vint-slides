@@ -113,6 +113,7 @@ function loadSlides(deckDir, deckMeta) {
 
   const slides = [];
   const scopedStyles = [];
+  const figureScripts = [];
   const notesMap = deckMeta.notes || {};
 
   files.forEach((file, idx) => {
@@ -123,6 +124,12 @@ function loadSlides(deckDir, deckMeta) {
     // Extract and auto-scope per-slide <style> blocks
     raw = raw.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (_, css) => {
       scopedStyles.push(`/* ${file} */\n${scopeCss(css.trim(), slideNum)}`);
+      return "";
+    }).trim();
+
+    // Extract live <script type="vint-figure"> blocks to run after VintHairline init
+    raw = raw.replace(/<script\b[^>]*type=["']vint-figure["'][^>]*>([\s\S]*?)<\/script>/gi, (_, code) => {
+      figureScripts.push(`/* ${file} */\n(() => {\n${code.trim()}\n})();`);
       return "";
     }).trim();
 
@@ -147,7 +154,7 @@ function loadSlides(deckDir, deckMeta) {
     slides.push(raw);
   });
 
-  return { slides, scopedStyles };
+  return { slides, scopedStyles, figureScripts };
 }
 
 function buildStylesheet(tokens, density, customCss, scopedStyles) {
@@ -1080,6 +1087,7 @@ function buildRuntimeJs(tokens) {
     });
     slide.querySelectorAll('[data-anim="step"]').forEach((s) => s.classList.remove("is-current"));
     pipeState = { idx: -1, step: 0, total: 0 };
+    if (window.VintHairline) window.VintHairline.restSlide(slide);
   }
 
   function anim(el, keyframes, opts) {
@@ -1153,12 +1161,13 @@ function buildRuntimeJs(tokens) {
         anim(
           el,
           [
-            { opacity: 0, transform: "translateY(22px) scale(0.95)" },
+            { opacity: 0, transform: "translateY(18px) scale(0.97)" },
             { opacity: 1, transform: "translateY(0px) scale(1)" },
           ],
-          { duration: 760, delay: delayBase + i * 120, easing: EASE_DRAW }
+          { duration: 640, delay: delayBase + i * 120, easing: EASE_DRAW }
         );
       });
+      if (window.VintHairline) window.VintHairline.enterSlide(slide);
     };
 
     pipeState = { idx: -1, step: 0, total: 0 };
@@ -1607,6 +1616,210 @@ function buildRuntimeJs(tokens) {
 `;
 }
 
+function buildHairlineRuntimeJs() {
+  return `
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const rad = (d) => (d * Math.PI) / 180;
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const poly = (pts) => "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L") + "Z";
+  const seg = (a, b) => "M" + r2(a[0]) + " " + r2(a[1]) + "L" + r2(b[0]) + " " + r2(b[1]);
+  const openPath = (pts) => (pts.length < 2 ? "" : "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L"));
+
+  function mk(tag, attrs = {}, parent = null) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function Cam(azDeg = 45, k = 0.5, scale = 1) {
+    return { az: rad(azDeg), k, S: scale, ox: 0, oy: 0 };
+  }
+
+  function proj(C) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    return (x, y, z) => {
+      const X = x * c - y * s, Y = x * s + y * c;
+      return [C.ox + C.S * X, C.oy + C.S * (Y * C.k - z * zf)];
+    };
+  }
+
+  function unproj(C, sx, sy, z = 0) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    const X = (sx - C.ox) / C.S;
+    const Y = ((sy - C.oy) / C.S + z * zf) / C.k;
+    return [X * c + Y * s, -X * s + Y * c];
+  }
+
+  function fit(C, pts3d, cx, cy) {
+    C.ox = 0; C.oy = 0;
+    const P = proj(C);
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for (const p of pts3d) {
+      const q = P(p[0], p[1], p[2]);
+      if (q[0] < minX) minX = q[0];
+      if (q[0] > maxX) maxX = q[0];
+      if (q[1] < minY) minY = q[1];
+      if (q[1] > maxY) maxY = q[1];
+    }
+    C.ox = cx - (minX + maxX) / 2;
+    C.oy = cy - (minY + maxY) / 2;
+    return C;
+  }
+
+  function facing(C) {
+    const s = Math.sin(C.az), c = Math.cos(C.az);
+    return (q) => q.nu * s + q.nv * c >= -1e-6;
+  }
+
+  function rrect(u0, v0, u1, v1, r = 5, n = 8) {
+    r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
+    const out = [];
+    const corners = [[u1 - r, v1 - r, 0], [u0 + r, v1 - r, 90], [u0 + r, v0 + r, 180], [u1 - r, v0 + r, 270]];
+    for (const [cu, cv, a0] of corners) {
+      for (let k = 0; k <= n; k++) {
+        const a = rad(a0 + (90 * k) / n), ca = Math.cos(a), sa = Math.sin(a);
+        out.push({ u: cu + r * ca, v: cv + r * sa, nu: ca, nv: sa });
+      }
+    }
+    return out;
+  }
+
+  function rings(u0, v0, u1, v1, r = 5, inset = 1.4, n = 8) {
+    const b = Math.min(inset, Math.max(0, r * 0.45), (u1 - u0) * 0.12, (v1 - v0) * 0.12);
+    const outer = rrect(u0, v0, u1, v1, r, n);
+    const inner = b > 0.15 ? rrect(u0 + b, v0 + b, u1 - b, v1 - b, Math.max(0.5, r - b), n) : outer;
+    return { outer, inner };
+  }
+
+  function fillet(pts, radii, steps = 5) {
+    const n = pts.length, out = [];
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      const r = Array.isArray(radii) ? radii[i] : radii;
+      const v1x = p0[0] - p1[0], v1y = p0[1] - p1[1], l1 = Math.hypot(v1x, v1y) || 1;
+      const v2x = p2[0] - p1[0], v2y = p2[1] - p1[1], l2 = Math.hypot(v2x, v2y) || 1;
+      const d = Math.min(r, l1 * 0.45, l2 * 0.45);
+      const ax = p1[0] + (v1x / l1) * d, ay = p1[1] + (v1y / l1) * d;
+      const bx = p1[0] + (v2x / l2) * d, by = p1[1] + (v2y / l2) * d;
+      for (let k = 0; k <= steps; k++) {
+        const t = k / steps, mt = 1 - t;
+        out.push([mt * mt * ax + 2 * mt * t * p1[0] + t * t * bx, mt * mt * ay + 2 * mt * t * p1[1] + t * t * by]);
+      }
+    }
+    return out;
+  }
+
+  function hull(input) {
+    const pts = input.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of pts) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    lo.pop(); up.pop();
+    return lo.concat(up);
+  }
+
+  const ringAt = (P, ring, z) => ring.map((q) => P(q.u, q.v, z));
+
+  function run(ring, keep) {
+    const n = ring.length;
+    let start = -1;
+    for (let i = 0; i < n; i++) {
+      if (keep(ring[i]) && !keep(ring[(i + n - 1) % n])) { start = i; break; }
+    }
+    if (start < 0) return keep(ring[0]) ? ring.slice() : [];
+    const out = [];
+    for (let k = 0; k < n && keep(ring[(start + k) % n]); k++) out.push(ring[(start + k) % n]);
+    return out;
+  }
+
+  function prism(P, frontFn, outer, inner, z0, z1) {
+    const topPts = ringAt(P, outer, z1), botPts = ringAt(P, outer, z0);
+    const sil = poly(hull(topPts.concat(botPts)));
+    const frontPts = run(inner || outer, frontFn);
+    const crease = frontPts.length >= 2 ? openPath(ringAt(P, frontPts, z1)) : "";
+    return { sil, crease, topPoly: poly(topPts) };
+  }
+
+  // Two clocks (Rule 08): spring (k=100, c=18) + cubic-bezier(0.32, 0.72, 0, 1) tween (700ms)
+  function spring(x = 0) { return { x, v: 0, t: x }; }
+  function stepS(s, dt, k = 100, c = 18) {
+    const a = (s.t - s.x) * k - s.v * c;
+    s.v += a * dt;
+    s.x += s.v * dt;
+    if (Math.abs(s.t - s.x) < 0.004 && Math.abs(s.v) < 0.004) { s.x = s.t; s.v = 0; return true; }
+    return false;
+  }
+
+  function easeCurve(t) {
+    // Fast accurate approximation of cubic-bezier(0.32, 0.72, 0, 1)
+    return t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3.2);
+  }
+  function tween(x = 0) { return { a: x, b: x, t0: 0, dur: 700, delay: 0 }; }
+  function tset(tw, target, now, delay = 0, dur = 700) {
+    const cur = tval(tw, now);
+    if (Math.abs(tw.b - target) < 1e-4 && tw.t0 > 0) return;
+    tw.a = cur; tw.b = target; tw.t0 = now + delay; tw.dur = dur; tw.delay = delay;
+  }
+  function tval(tw, now) {
+    if (!tw.t0 || now <= tw.t0) return tw.a;
+    const p = clamp((now - tw.t0) / tw.dur, 0, 1);
+    return tw.a + (tw.b - tw.a) * easeCurve(p);
+  }
+  function tdone(tw, now) { return !tw.t0 || now >= tw.t0 + tw.dur; }
+
+  const HL = {
+    rad, r2, clamp, poly, seg, openPath, mk,
+    Cam, proj, unproj, fit, facing, rrect, rings, fillet, hull, ringAt, run, prism,
+    spring, stepS, tween, tset, tval, tdone,
+  };
+
+  const registry = [];
+  const isStatic = () =>
+    document.body.classList.contains("capture-mode") ||
+    document.body.classList.contains("low-power") ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  window.VintHairline = {
+    HL,
+    mount(selector, { width = 440, height = 340, label = "Interactive hairline figure" } = {}, factory) {
+      const host = typeof selector === "string" ? document.querySelector(selector) : selector;
+      if (!host) return null;
+      host.innerHTML = "";
+      const svg = mk("svg", {
+        class: "vs-motif-svg",
+        viewBox: "0 0 " + width + " " + height,
+        fill: "none",
+        role: "img",
+        "aria-label": label,
+      }, host);
+      const slideEl = host.closest(".slide");
+      const ctrl = factory({ svg, host, HL, width, height, isStatic }) || {};
+      const entry = {
+        slideEl,
+        enter: () => { if (isStatic()) { ctrl.rest && ctrl.rest(); } else { ctrl.enter && ctrl.enter(); } },
+        rest: () => { ctrl.rest && ctrl.rest(); },
+      };
+      registry.push(entry);
+      entry.rest();
+      return entry;
+    },
+    enterSlide(slideEl) {
+      registry.forEach((e) => { if (e.slideEl === slideEl) e.enter(); });
+    },
+    restSlide(slideEl) {
+      registry.forEach((e) => { if (e.slideEl === slideEl) e.rest(); });
+    },
+  };
+})();
+`;
+}
+
 function main() {
   const { deckDir, outFile } = parseArgs(process.argv.slice(2));
   const tokens = JSON.parse(fs.readFileSync(TOKENS_PATH, "utf8"));
@@ -1616,7 +1829,7 @@ function main() {
   }
   const deckMeta = JSON.parse(fs.readFileSync(deckJsonPath, "utf8"));
   const density = deckMeta.density === "reading" ? "reading" : "speaker";
-  const { slides, scopedStyles } = loadSlides(deckDir, deckMeta);
+  const { slides, scopedStyles, figureScripts } = loadSlides(deckDir, deckMeta);
 
   const html = `<!doctype html>
 <html lang="${escapeHtml(deckMeta.lang || "zh-CN")}">
@@ -1653,6 +1866,8 @@ ${slides.join("\n")}
   <div id="overview" aria-label="Slide overview"></div>
 
   <script>
+${buildHairlineRuntimeJs()}
+${figureScripts.join("\n\n")}
 ${buildRuntimeJs(tokens)}
   </script>
 </body>
