@@ -71,6 +71,9 @@ function runStaticChecks(src) {
   if (/\bvs-ui-topbar\b/.test(src)) {
     issues.push({ slide: 0, level: "error", msg: "Fake macOS window header .vs-ui-topbar is forbidden (place motifs on transparent or pure --surface .vs-card)" });
   }
+  if (/class\s*[:=]\s*["'][^"']*\bhl-(?:sil|hi-plate|lo-plate|plate)\b[^"']*["'][^}>]*\bfill\s*[:=]\s*["']none["']/i.test(src)) {
+    issues.push({ slide: 0, level: "error", msg: "CSS .hl-sil/.hl-*-plate overrides fill=\"none\" (breaks hollow 3D perspective); use stroke-only .hl-edge-line/.hl-hi-line/.hl-lo-line" });
+  }
   const slideTags = [...src.matchAll(/<section\b[^>]*\bclass="[^"]*\bslide\b[^"]*"[^>]*>/gi)].map((m) => m[0]);
   if (slideTags.length === 0) {
     issues.push({ slide: 0, level: "error", msg: "No <section class=\"slide\"> elements found" });
