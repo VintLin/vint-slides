@@ -68,20 +68,20 @@
         cards.push({ i, t0, shape, back, face, tint, head, rule1, rule2, a: tween(REST), z: tween(0) });
       }
 
-      // Near opaque tray wall (occludes bottom of slides honestly, Rule 06) + recessed front rail
+      // Near opaque tray wall (occludes bottom of slides honestly, Rule 06)
       const iF = LR(ringAt(P, run(inner, front), WH));
       const oT = LR(ringAt(P, run(outer, front), WH));
       const oB = LR(ringAt(P, run(outer, front), 0));
       mk("path", { d: poly([...iF, oT[oT.length - 1], ...oB.slice().reverse(), oT[0]]), fill: "var(--hl-plate)", stroke: "none" }, g);
       mk("path", { d: openPath(oT), class: "hl-lo-line" }, g);
-      mk("path", { d: openPath(iF), class: "hl-crease" }, g);
-      mk("path", { d: openPath([oT[0], ...oB, oT[oT.length - 1]]), class: "hl-sil", fill: "none" }, g);
+      mk("path", { d: openPath(iF), class: "hl-edge-line" }, g);
+      mk("path", { d: openPath([oT[0], ...oB, oT[oT.length - 1]]), class: "hl-edge-line" }, g);
 
-      // Front playback scrubber track embedded on the near rim
-      const railY = Y1 - 4.5;
-      mk("path", { d: seg(P(8, railY, WH + 0.3), P(W - 8, railY, WH + 0.3)), class: "hl-lo-line" }, g);
+      // Front playback scrubber track recessed cleanly on the front vertical wall face (y = Y1)
+      const railZ = WH * 0.52;
+      mk("path", { d: seg(P(10, Y1, railZ), P(W - 10, Y1, railZ)), class: "hl-lo-line" }, g);
       const railFill = mk("path", { class: "hl-hi-line" }, g);
-      const railDot = mk("ellipse", { rx: r2(2.1 * C.S), ry: r2(2.1 * C.S * C.k), class: "hl-hi-dot" }, g);
+      const railDot = mk("circle", { r: r2(2.4), class: "hl-hi-dot" }, g);
 
       let activeIdx = 3; // Rest focal slide (poised composition, Rule 05)
       const puck = spring(0.75);
@@ -106,9 +106,9 @@
         for (const cd of cards) {
           drawCard(cd, tval(cd.a, now), tval(cd.z, now), cd.i === activeIdx);
         }
-        const u = 8 + clamp(puck.x, 0, 1) * (W - 16);
-        railFill.setAttribute("d", seg(P(8, railY, WH + 0.4), P(u, railY, WH + 0.4)));
-        const [dx, dy] = P(u, railY, WH + 0.5);
+        const u = 10 + clamp(puck.x, 0, 1) * (W - 20);
+        railFill.setAttribute("d", seg(P(10, Y1, railZ), P(u, Y1, railZ)));
+        const [dx, dy] = P(u, Y1, railZ);
         railDot.setAttribute("cx", r2(dx));
         railDot.setAttribute("cy", r2(dy));
       }
