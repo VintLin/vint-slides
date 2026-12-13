@@ -1,92 +1,159 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="vint-slides: light-first hairline HTML presentations with semantic WAAPI motion">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">vint-slides: Outline-gated Hairline HTML Presentation Decks</title>
+  <desc id="svg-desc">Single-file, offline-ready hairline HTML presentation decks with outline gating, 16 MECE diagram topologies, and 11 semantic WAAPI motion recipes.</desc>
   <defs>
-    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1" fill="var(--grid-dot)" />
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
     </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
   </defs>
   <style>
     :root {
       --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
-      --surface: #FFFFFF; --grid-dot: rgba(24, 24, 27, 0.075);
-      --ink: #09090B; --body: #5C5C66; --muted: #71717A;
-      --border-strong: rgba(9, 9, 11, 0.17);
-      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
-      --blue-fill: #EFF6FF; --blue-text: #1D4ED8;
-      --emerald-fill: #ECFDF5; --emerald-text: #047857;
-      --amber-fill: #FFFBEB; --amber-text: #B45309;
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2;
+      --grid-dot: rgba(24, 24, 27, 0.075);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17);
+      --blue-fill: #EFF6FF; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --emerald-fill: #ECFDF5; --emerald-stroke: #34D399; --emerald-text: #047857;
+      --amber-fill: #FFFBEB; --amber-stroke: #F59E0B; --amber-text: #B45309;
+      --on-solid: #FFFFFF;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
-        --surface: #1B1B20; --grid-dot: rgba(255, 255, 255, 0.08);
-        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C;
-        --border-strong: rgba(255, 255, 255, 0.22);
-        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
-        --blue-fill: rgba(96, 165, 250, 0.16); --blue-text: #93C5FD;
-        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-text: #6EE7B7;
-        --amber-fill: rgba(251, 146, 60, 0.16); --amber-text: #FDBA74;
+        --surface: #1B1B20; --surface-subtle: #232329;
+        --grid-dot: rgba(255, 255, 255, 0.08);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22);
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-stroke: #34D399; --emerald-text: #6EE7B7;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-stroke: #FB923C; --amber-text: #FDBA74;
+        --on-solid: #FFFFFF;
       }
     }
     svg[data-theme="dark"] {
       --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
-      --surface: #1B1B20; --grid-dot: rgba(255, 255, 255, 0.08);
-      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C;
-      --border-strong: rgba(255, 255, 255, 0.22);
-      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
-      --blue-fill: rgba(96, 165, 250, 0.16); --blue-text: #93C5FD;
-      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-text: #6EE7B7;
-      --amber-fill: rgba(251, 146, 60, 0.16); --amber-text: #FDBA74;
+      --surface: #1B1B20; --surface-subtle: #232329;
+      --grid-dot: rgba(255, 255, 255, 0.08);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22);
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-stroke: #34D399; --emerald-text: #6EE7B7;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-stroke: #FB923C; --amber-text: #FDBA74;
+      --on-solid: #FFFFFF;
     }
-    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-weight: 400; }
-    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.04em; fill: var(--muted); }
-    .t-hero { font-size: 38px; font-weight: 500; letter-spacing: -0.025em; fill: var(--ink); }
-    .t-sub { font-size: 15px; font-weight: 400; fill: var(--body); }
-    .t-tag { font-size: 12px; font-weight: 500; }
-    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .hl-hi-dot { fill: var(--hl-hi); stroke: none; }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-micro { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 9.5px; font-weight: 400; letter-spacing: 0.04em; fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); }
+    .c-emerald { fill: var(--emerald-text); }
+    .c-amber { fill: var(--amber-text); }
+    .c-on-solid { fill: var(--on-solid); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .slide-back { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+    .slide-stage { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
   </style>
 
-  <rect x="0.5" y="0.5" width="959" height="399" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
-  <rect x="1" y="1" width="958" height="398" rx="13.5" fill="url(#dot-grid)" />
+  <!-- Canvas & dot grid -->
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="338" rx="13.5" fill="url(#dot-grid)" />
 
-  <text x="56" y="76" class="t-mono">AGENT SKILL · 1920×1080 OFFLINE</text>
-  <text x="56" y="142" class="t-hero">vint-slides</text>
-  <text x="56" y="182" class="t-sub">Single-file hairline HTML presentations with</text>
-  <text x="56" y="206" class="t-sub">content-semantic WAAPI motion &amp; zero presets.</text>
+  <!-- Left column (1:1 vint-* family skeleton) -->
+  <g>
+    <rect x="48" y="48" width="248" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
+    <text x="172" y="65" text-anchor="middle" class="t-mono-tag c-blue">AGENT SKILL · 1920×1080 OFFLINE</text>
 
-  <line x1="56" y1="242" x2="430" y2="242" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="48" y="114" class="t-display">vint-slides</text>
+    <text x="48" y="144" class="t-body">Outline-gated hairline HTML decks with WAAPI motion.</text>
 
-  <rect x="56" y="268" width="136" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
-  <text x="124" y="287" text-anchor="middle" class="t-tag" fill="var(--blue-text)">11 WAAPI Recipes</text>
+    <!-- 3 borderless macaron pills -->
+    <rect x="48" y="176" width="106" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
+    <text x="101" y="195" text-anchor="middle" class="t-tag c-blue">Outline Gate</text>
 
-  <rect x="204" y="268" width="136" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
-  <text x="272" y="287" text-anchor="middle" class="t-tag" fill="var(--emerald-text)">12 Locked Layouts</text>
+    <rect x="164" y="176" width="132" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
+    <text x="230" y="195" text-anchor="middle" class="t-tag c-emerald">16 MECE Diagrams</text>
 
-  <rect x="352" y="268" width="106" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
-  <text x="405" y="287" text-anchor="middle" class="t-tag" fill="var(--amber-text)">Vector PDF</text>
+    <rect x="306" y="176" width="94" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
+    <text x="353" y="195" text-anchor="middle" class="t-tag c-amber">11 WAAPI</text>
 
-  <text x="56" y="344" class="t-mono">npx skills add VintLin/vint-slides</text>
+    <!-- Stroke-only CLI install pill -->
+    <g transform="translate(48, 238)">
+      <rect x="0" y="0" width="388" height="44" rx="12" class="card" />
+      <text x="20" y="27" class="t-mono">$</text>
+      <text x="38" y="27" class="t-mono-ink">npx skills add VintLin/vint-slides</text>
+    </g>
+  </g>
 
-  <g><path d="M547.32 204.78L547.64 203.18L548.57 201.64L550.09 200.22L552.14 198.97L655.16 147.46L657.66 146.43L660.5 145.67L663.59 145.2L666.8 145.05L670.01 145.2L673.09 145.67L675.93 146.43L678.43 147.46L867.86 242.17L869.91 243.42L871.43 244.84L872.36 246.38L872.68 247.99L872.68 254.09L872.36 255.7L871.43 257.24L869.91 258.66L867.86 259.91L764.84 311.42L762.34 312.45L759.5 313.21L756.41 313.67L753.2 313.83L749.99 313.67L746.91 313.21L744.07 312.45L741.57 311.42L552.14 216.71L550.09 215.46L548.57 214.04L547.64 212.49L547.32 210.89Z" class="hl-lo-plate" />
-<path d="M868.45 247.99L868.21 249.18L867.52 250.33L866.39 251.38L864.87 252.31L761.85 303.82L759.99 304.58L757.88 305.15L755.59 305.49L753.2 305.61L750.82 305.49L748.53 305.15L746.42 304.58L744.56 303.82L555.13 209.11L553.61 208.18L552.48 207.12L551.79 205.98L551.55 204.78" class="hl-lo-line" />
-<path d="M585.37 212.06L738.25 288.5" class="hl-lo-line" />
-<path d="M585.37 211.86L668.46 253.4" class="hl-hi-line" />
-<ellipse cx="668.46" cy="253.19" rx="4.7" ry="2.35" class="hl-hi-dot" />
-<path d="M605.88 183.87L606.06 182.96L606.6 182.08L607.47 181.26L608.64 180.55L666.8 151.47L668.22 150.89L669.85 150.45L671.61 150.19L673.44 150.1L675.28 150.19L677.04 150.45L678.66 150.89L680.09 151.47L793.09 207.97L794.25 208.68L795.12 209.49L795.66 210.38L795.84 211.29L795.84 215.57L795.66 216.48L795.12 217.37L794.25 218.18L793.09 218.89L734.93 247.97L733.5 248.55L731.88 248.99L730.11 249.26L728.28 249.35L726.44 249.26L724.68 248.99L723.06 248.55L721.63 247.97L608.64 191.47L607.47 190.76L606.6 189.95L606.06 189.07L605.88 188.15Z" class="hl-lo-plate" />
-<path d="M792.55 211.29L792.43 211.89L792.08 212.46L791.52 212.99L790.76 213.45L732.6 242.53L731.67 242.91L730.62 243.2L729.47 243.37L728.28 243.43L727.09 243.37L725.94 243.2L724.88 242.91L723.96 242.53L610.96 186.04L610.2 185.57L609.64 185.04L609.29 184.47L609.17 183.87" class="hl-lo-line" />
-<path d="M614.19 179.21L614.37 178.29L614.91 177.41L615.78 176.6L616.94 175.89L675.1 146.81L676.53 146.22L678.15 145.79L679.92 145.52L681.75 145.43L683.58 145.52L685.35 145.79L686.97 146.22L688.4 146.81L801.39 203.3L802.56 204.02L803.43 204.83L803.97 205.71L804.15 206.63L804.15 211.1L803.97 212.02L803.43 212.9L802.56 213.72L801.39 214.43L743.23 243.51L741.81 244.09L740.18 244.53L738.42 244.79L736.59 244.88L734.75 244.79L732.99 244.53L731.36 244.09L729.94 243.51L616.94 187.01L615.78 186.3L614.91 185.48L614.37 184.6L614.19 183.69Z" class="hl-sil" />
-<path d="M800.86 206.63L800.74 207.22L800.39 207.8L799.83 208.32L799.07 208.79L740.91 237.87L739.98 238.25L738.93 238.53L737.78 238.7L736.59 238.76L735.4 238.7L734.25 238.53L733.19 238.25L732.27 237.87L619.27 181.37L618.51 180.91L617.95 180.38L617.6 179.8L617.48 179.21" class="hl-crease" />
-<path d="M622.5 174.14L622.68 173.22L623.22 172.34L624.08 171.52L625.25 170.81L683.41 141.73L684.84 141.15L686.46 140.71L688.23 140.45L690.06 140.36L691.89 140.45L693.66 140.71L695.28 141.15L696.71 141.73L809.7 198.23L810.87 198.94L811.74 199.76L812.27 200.64L812.46 201.55L812.46 206.64L812.27 207.56L811.74 208.44L810.87 209.25L809.7 209.96L751.54 239.04L750.12 239.63L748.49 240.06L746.73 240.33L744.9 240.42L743.06 240.33L741.3 240.06L739.67 239.63L738.25 239.04L625.25 182.55L624.08 181.83L623.22 181.02L622.68 180.14L622.5 179.22Z" class="hl-hi-plate" />
-<path d="M809.17 201.55L809.05 202.15L808.7 202.72L808.14 203.25L807.38 203.71L749.22 232.79L748.29 233.17L747.23 233.46L746.09 233.63L744.9 233.69L743.7 233.63L742.56 233.46L741.5 233.17L740.58 232.79L627.58 176.3L626.82 175.83L626.26 175.3L625.91 174.73L625.79 174.14" class="hl-edge-line" />
-<path d="M688.4 153.99L729.94 174.76" class="hl-hi-line" />
-<path d="M675.94 160.22L704.18 174.35" class="hl-edge-line" />
-<path d="M663.47 166.45L701.69 185.56" class="hl-lo-line" />
-<path d="M751.54 218.8L750.08 219.36L748.38 219.71L746.56 219.83L744.73 219.71L743.03 219.36L741.57 218.8L710 203.01L708.88 202.28L708.18 201.43L707.94 200.52L708.18 199.61L708.88 198.76L710 198.03L743.23 181.41L744.69 180.85L746.39 180.5L748.22 180.38L750.04 180.5L751.74 180.85L753.2 181.41L784.78 197.2L785.9 197.93L786.6 198.78L786.84 199.69L786.6 200.6L785.9 201.45L784.78 202.18Z" fill="var(--blue-fill)" stroke="none" />
-<path d="M751.54 218.8L750.08 219.36L748.38 219.71L746.56 219.83L744.73 219.71L743.03 219.36L741.57 218.8L710 203.01L708.88 202.28L708.18 201.43L707.94 200.52L708.18 199.61L708.88 198.76L710 198.03L743.23 181.41L744.69 180.85L746.39 180.5L748.22 180.38L750.04 180.5L751.74 180.85L753.2 181.41L784.78 197.2L785.9 197.93L786.6 198.78L786.84 199.69L786.6 200.6L785.9 201.45L784.78 202.18Z" class="hl-edge-line" /></g>
+  <!-- Right 16:9 Hairline Deck Showcase Frame -->
+  <g transform="translate(488, 28)">
+    <rect x="0" y="0" width="428" height="284" rx="14" class="card" />
+
+    <!-- Stacked back slides (peeking top caps for deck depth) -->
+    <path d="M 52 30 Q 52 22 60 22 H 368 Q 376 22 376 30" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.65" />
+    <path d="M 40 38 Q 40 30 48 30 H 380 Q 388 30 388 38" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.9" />
+
+    <!-- Active 16:9 slide stage -->
+    <rect x="28" y="38" width="372" height="168" rx="10" class="slide-stage" />
+
+    <!-- Slide top chrome -->
+    <text x="46" y="59" class="t-micro">02 · TOPOLOGY</text>
+    <text x="382" y="59" text-anchor="end" class="t-micro">16:9</text>
+
+    <!-- Action title bar (abstract editorial bars) -->
+    <rect x="46" y="70" width="148" height="7" rx="3.5" fill="var(--ink)" />
+    <rect x="46" y="83" width="96" height="4.5" rx="2.25" fill="var(--subtle)" opacity="0.55" />
+
+    <!-- Mini MECE flow inside the active slide -->
+    <!-- Node 1: Solid blue entry pill -->
+    <rect x="46" y="110" width="84" height="48" rx="9" fill="var(--blue-solid)" stroke="none" />
+    <text x="88" y="131" text-anchor="middle" class="t-tag c-on-solid">Outline</text>
+    <rect x="64" y="140" width="48" height="3.5" rx="1.75" fill="var(--on-solid)" opacity="0.55" />
+
+    <!-- Dashed connector 1 -->
+    <path d="M 134 134 H 164" fill="none" stroke="var(--blue-stroke)" stroke-width="1.2" stroke-dasharray="3.5 3" marker-end="url(#arrow-blue)" />
+
+    <!-- Node 2: Borderless emerald macaron -->
+    <rect x="172" y="110" width="84" height="48" rx="9" fill="var(--emerald-fill)" stroke="none" />
+    <text x="214" y="131" text-anchor="middle" class="t-tag c-emerald">MECE</text>
+    <rect x="190" y="140" width="48" height="3.5" rx="1.75" fill="var(--emerald-stroke)" opacity="0.6" />
+
+    <!-- Dashed connector 2 -->
+    <path d="M 260 134 H 290" fill="none" stroke="var(--emerald-stroke)" stroke-width="1.2" stroke-dasharray="3.5 3" marker-end="url(#arrow-emerald)" />
+
+    <!-- Node 3: Borderless amber macaron -->
+    <rect x="298" y="110" width="84" height="48" rx="9" fill="var(--amber-fill)" stroke="none" />
+    <text x="340" y="131" text-anchor="middle" class="t-tag c-amber">WAAPI</text>
+    <rect x="316" y="140" width="48" height="3.5" rx="1.75" fill="var(--amber-stroke)" opacity="0.6" />
+
+    <!-- Slide internal footer dots -->
+    <circle cx="49" cy="186" r="2.2" fill="var(--blue-solid)" />
+    <circle cx="59" cy="186" r="2.2" fill="var(--border-strong)" />
+    <circle cx="69" cy="186" r="2.2" fill="var(--border-strong)" />
+    <rect x="316" y="183.5" width="66" height="4.5" rx="2.25" fill="var(--border)" />
+
+    <!-- Presenter scrubber bar below the stage -->
+    <line x1="28" y1="226" x2="320" y2="226" stroke="var(--border-strong)" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="28" y1="226" x2="178" y2="226" stroke="var(--blue-solid)" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="178" cy="226" r="3.5" fill="var(--blue-solid)" />
+    <text x="400" y="230" text-anchor="end" class="t-micro">N · G · T</text>
+
+    <!-- Bottom spec footer (matches sibling heroes) -->
+    <text x="20" y="266" class="t-mono-tag">S01–S05 · S06 MECE</text>
+    <text x="408" y="266" text-anchor="end" class="t-mono-tag">SINGLE-FILE HTML</text>
+  </g>
 </svg>
