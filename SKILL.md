@@ -40,7 +40,7 @@ node scripts/build-deck.mjs <deck-dir>
 node scripts/verify-slides.mjs <deck-dir>/dist/index.html --strict --render <deck-dir>/verify
 ```
 
-Inspect rendered PNGs in `<deck-dir>/verify` and check all 10 gates in [`references/qa-checklist.md`](references/qa-checklist.md). Fix any overflow, nav-safe breach, weight violation, or fill/stroke conflict and re-run.
+Inspect rendered PNGs in `<deck-dir>/verify` with vision against the **3-question visual self-audit** in [`references/hairline-craft.md`](references/hairline-craft.md) (3-second blind recognition, zero floating/clipping parts, zero redundant plates) and all 10 gates in [`references/qa-checklist.md`](references/qa-checklist.md). Fix any geometry or visual defect and re-run.
 
 *Done when*: `verify-slides.mjs --strict` exits `0` and all 10 binary checks pass.
 
