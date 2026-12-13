@@ -13,7 +13,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525B?style=flat-square" alt="MIT License"></a>
 </p>
 
-An agent skill for building **single-file, offline-ready HTML presentation decks** with restrained **Vint Hairline** aesthetics, embedded **`vint-draw` 3D isometric motifs**, and **11 content-semantic WAAPI motion recipes**—zero npm dependencies, zero bundlers, and automated headless Chrome verification.
+An agent skill for building **single-file, offline-ready HTML presentation decks** with **outline-gated storytelling**, restrained **Vint Hairline** aesthetics, **16 MECE diagram topologies**, optional `vint-draw` 3D isometric motifs, and **11 content-semantic WAAPI motion recipes**—zero npm dependencies, zero bundlers, and automated headless Chrome verification.
 
 ## Showcase
 
@@ -30,7 +30,7 @@ An agent skill for building **single-file, offline-ready HTML presentation decks
 | :--- | :--- | :--- |
 | **Content Engineering & Outline Gate** | Raw-source distillation, 3 narrative arcs (`Keynote` / `SCQA` / `Technical Walkthrough`), Action Titles, PEE separation (on-slide proof vs. speaker notes), and a Hard Outline Approval Gate before coding HTML | [`references/content-storytelling.md`](./references/content-storytelling.md) |
 | **Hairline Visual System** | Light-first (`#FFFFFF`) + Dark (`#050505`) rhythm, strict `400/500` 2-weight cap, pure `--surface` bordered cards vs borderless macaron tints (zero gray-filled cards) | [`references/design-tokens.json`](./references/design-tokens.json) |
-| **12 Locked Layouts + Bespoke Geometry** | Fixed `1920×1080` uniformly scaled stage (`L01`–`L12`) paired with pure 3D isometric math primitives (`hairline-kernel.mjs`) for topic-specific hairline figures (zero canned presets) | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`scripts/hairline-kernel.mjs`](./scripts/hairline-kernel.mjs) |
+| **5 Native Slides + 16 MECE Topologies** | Fixed `1920×1080` uniformly scaled stage (`S01`–`S05` native presentation layouts + `S06` routing to 16 MECE diagram topologies & data charts) paired with pure 3D isometric primitives (`hairline-kernel.mjs`) | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`references/mece-topologies.md`](./references/mece-topologies.md) |
 | **11 Semantic Motion Recipes** | Inline zero-dep WAAPI runtime (`hero`, `split-mirror`, `stack-build`, `measure-up`, `bar-grow`, `pipeline`, `hairline-draw`, `matrix-wave`, `quote-beat`, `media-settle`, `cascade`) + `data-morph-id` FLIP | [`references/motion-recipes.md`](./references/motion-recipes.md) |
 | **Fragment Assembly & QA** | Author compact `slides/s01.html..sNN.html` fragments, assemble into one `index.html`, verify geometry/weights/overflow via local Chrome, export 16:9 vector PDF | [`scripts/build-deck.mjs`](./scripts/build-deck.mjs) · [`scripts/verify-slides.mjs`](./scripts/verify-slides.mjs) |
 
@@ -57,7 +57,9 @@ Open `examples/demo-deck/dist/index.html` directly in any browser (`←/→` nav
 - [`SKILL.md`](./SKILL.md) — Compact 5-step agent workflow (with Hard Outline Approval Gate) and invariants
 - [`references/content-storytelling.md`](./references/content-storytelling.md) — Narrative arcs, Action Titles, PEE on-slide vs. speaker-notes separation, and outline gate template
 - [`references/design-tokens.json`](./references/design-tokens.json) — Machine-readable Light/Dark palette, typography, and motion SSOT
-- [`references/slide-layouts.md`](./references/slide-layouts.md) — 12 canonical hairline slide blueprints
+- [`references/slide-layouts.md`](./references/slide-layouts.md) — 5 native presentation slides (`S01`–`S05`) + `S06` visual topology router
+- [`references/mece-topologies.md`](./references/mece-topologies.md) — 16 canonical MECE diagram topologies synced from `vint-design-core`
+- [`references/data-charts.md`](./references/data-charts.md) — Quantitative data-chart grammar for KPI & comparison slides
 - [`references/hairline-craft.md`](./references/hairline-craft.md) — 3-Track visual split, bespoke 3D hairline concept gate, and visual self-audit
 - [`references/motion-recipes.md`](./references/motion-recipes.md) — Semantic WAAPI recipes and `data-morph-id` protocol
 - [`references/presenter-and-export.md`](./references/presenter-and-export.md) — Controls, speaker notes, and vector PDF export

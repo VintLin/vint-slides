@@ -13,7 +13,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525B?style=flat-square" alt="MIT 许可证"></a>
 </p>
 
-一个用于生成**单文件、离线可用、自带内容语义物理动效** HTML 演示文稿的 Agent Skill。延续 `vint-ui-design` 与 `vint-draw` 的**浅色优先极细线设计语言**，原生内置 3D 等轴测极细线图案引擎、零 npm 依赖、零构建工具，并提供本地无头 Chrome 量化验收与 16:9 矢量 PDF 导出。
+一个**先审大纲再出图**、用于生成**单文件、离线可用、自带内容语义物理动效** HTML 演示文稿的 Agent Skill。延续 `vint-ui-design` 与 `vint-draw` 的**浅色优先极细线设计语言**，内置 16 套 MECE 逻辑拓扑图与 3D 等轴测图案引擎，零 npm 依赖、零构建工具，并提供本地无头 Chrome 量化验收与 16:9 矢量 PDF 导出。
 
 ## 效果预览
 
@@ -30,7 +30,7 @@
 | :--- | :--- | :--- |
 | **内容工程与大纲门禁** | 原始素材提炼、3 套叙事弧（`Keynote` / `SCQA` / `Technical Walkthrough`）、Action Title、PEE 屏上与讲稿分层，以及写 HTML 前强制大纲确认门禁 | [`references/content-storytelling.md`](./references/content-storytelling.md) |
 | **极细线视觉体系** | 浅色优先（`#FFFFFF`）+ 深色节奏页（`#050505`），严格 `400/500` 双字重，纯白 `1px` 线框卡与无边框马卡龙卡互斥（禁灰底卡） | [`references/design-tokens.json`](./references/design-tokens.json) |
-| **12 套锁定版式 + 零预设几何内核** | 固定 `1920×1080` 等比缩放舞台（`L01`–`L12`），提供纯 3D 投影原语（`hairline-kernel.mjs`）按每页主题现画专属极细线图形，拒绝复用预设图库 | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`scripts/hairline-kernel.mjs`](./scripts/hairline-kernel.mjs) |
+| **5 套原生版式 + 16 套 MECE 拓扑图** | 固定 `1920×1080` 等比缩放舞台（`S01`–`S05` 演示骨架 + `S06` 路由至 16 套 MECE 逻辑拓扑图与数据图表），并配纯 3D 投影原语（`hairline-kernel.mjs`）按需绘制 | [`references/slide-layouts.md`](./references/slide-layouts.md) · [`references/mece-topologies.md`](./references/mece-topologies.md) |
 | **11 种语义动效配方** | 内联零依赖 WAAPI 引擎（`hero`、`split-mirror`、`stack-build`、`measure-up`、`bar-grow`、`pipeline` 分步高亮、`hairline-draw` SVG 描边绘制、`matrix-wave`、`quote-beat`、`media-settle`、`cascade`）+ 跨页 `data-morph-id` FLIP 变形 | [`references/motion-recipes.md`](./references/motion-recipes.md) |
 | **分片组装与量化验收** | 只需编写轻量的 `slides/s01.html..sNN.html` 分片，脚本一键打包单文件 `index.html`，自动检测溢出/字重/安全线并导出矢量 PDF | [`scripts/build-deck.mjs`](./scripts/build-deck.mjs) · [`scripts/verify-slides.mjs`](./scripts/verify-slides.mjs) |
 
@@ -57,7 +57,9 @@ node scripts/export-pdf.mjs examples/demo-deck/dist/index.html
 - [`SKILL.md`](./SKILL.md) — 5 步标准工作流（含大纲确认门禁）与核心铁律
 - [`references/content-storytelling.md`](./references/content-storytelling.md) — 叙事弧模板、Action Title、PEE 屏上与讲稿分层、反 AI 套话清单与大纲门禁模板
 - [`references/design-tokens.json`](./references/design-tokens.json) — 双主题色板、投影字号与动效 SSOT
-- [`references/slide-layouts.md`](./references/slide-layouts.md) — 12 套标准极细线版式骨架
+- [`references/slide-layouts.md`](./references/slide-layouts.md) — 5 套原生演示页骨架（`S01`–`S05`）+ `S06` 逻辑拓扑路由
+- [`references/mece-topologies.md`](./references/mece-topologies.md) — 16 套标准 MECE 逻辑拓扑图（同步自 `vint-design-core`）
+- [`references/data-charts.md`](./references/data-charts.md) — 量化数据图表与对比页视觉语法
 - [`references/hairline-craft.md`](./references/hairline-craft.md) — 3-Track 视觉分工、3D 极细线概念门禁与视觉自查
 - [`references/motion-recipes.md`](./references/motion-recipes.md) — 11 种语义动效配方与 `data-morph-id` 协议
 - [`references/presenter-and-export.md`](./references/presenter-and-export.md) — 快捷键、演讲备注与矢量 PDF 导出
