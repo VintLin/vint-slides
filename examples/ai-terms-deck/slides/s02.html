@@ -1,0 +1,65 @@
+<section class="slide" data-layout="split-boundary" data-theme="light" data-recipe="hairline-draw" data-title="LLM 原理与 Token">
+  <header class="vs-header" style="margin-bottom: 20px;">
+    <div class="vs-kicker" data-anim="item" data-morph-id="deck-kicker">01 · HOW LLM WORKS</div>
+    <h2 class="vs-display" data-anim="item">LLM 本质是算概率，靠 Token 读写文字</h2>
+  </header>
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+    <svg viewBox="0 0 1640 620" width="1640" height="620" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+        </marker>
+        <marker id="arr-e2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+        </marker>
+      </defs>
+
+      <!-- Step 1: Input Text -->
+      <rect x="28" y="130" width="286" height="196" rx="16" stroke="var(--line-strong)" stroke-width="1.3" data-anim="draw" />
+      <text x="171" y="180" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="16">01 · INPUT</text>
+      <text x="171" y="232" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="28" font-weight="500">人类文字</text>
+      <text x="171" y="282" text-anchor="middle" fill="var(--body)" font-family="var(--font-mono)" font-size="18">AI ability to ...</text>
+
+      <path d="M 314 228 H 374" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b2)" data-anim="draw" />
+
+      <!-- Step 2: Tokenizer -->
+      <rect x="386" y="130" width="300" height="196" rx="16" fill="var(--blue-fill)" stroke="none" />
+      <text x="536" y="180" text-anchor="middle" fill="var(--blue-text)" font-family="var(--font-mono)" font-size="16">02 · TOKENIZER</text>
+      <text x="536" y="232" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="28" font-weight="500">切分与编码</text>
+      <text x="536" y="282" text-anchor="middle" fill="var(--blue-text)" font-family="var(--font-mono)" font-size="18">[15496, 5679, 284]</text>
+
+      <path d="M 686 228 H 746" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b2)" data-anim="draw" />
+
+      <!-- Step 3: LLM Probability Sampling -->
+      <rect x="758" y="88" width="446" height="280" rx="18" fill="var(--amber-fill)" stroke="none" />
+      <text x="981" y="138" text-anchor="middle" fill="var(--amber-text)" font-family="var(--font-mono)" font-size="16">03 · NEXT-TOKEN PROBABILITY</text>
+      <text x="981" y="184" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="28" font-weight="500">计算下一词概率</text>
+
+      <!-- Mini probability bars -->
+      <text x="804" y="242" fill="var(--ink)" font-family="var(--font-mono)" font-size="19">learn</text>
+      <rect x="910" y="224" width="176" height="22" rx="6" fill="var(--amber-solid)" stroke="none" />
+      <text x="1156" y="242" text-anchor="end" fill="var(--amber-text)" font-family="var(--font-mono)" font-size="19">4.5%</text>
+
+      <text x="804" y="286" fill="var(--body)" font-family="var(--font-mono)" font-size="19">predict</text>
+      <rect x="910" y="268" width="136" height="22" rx="6" fill="var(--amber-stroke)" stroke="none" opacity="0.65" />
+      <text x="1156" y="286" text-anchor="end" fill="var(--body)" font-family="var(--font-mono)" font-size="19">3.5%</text>
+
+      <text x="804" y="330" fill="var(--muted)" font-family="var(--font-mono)" font-size="19">make</text>
+      <rect x="910" y="312" width="96" height="22" rx="6" fill="var(--amber-stroke)" stroke="none" opacity="0.35" />
+      <text x="1156" y="330" text-anchor="end" fill="var(--muted)" font-family="var(--font-mono)" font-size="19">2.1%</text>
+
+      <path d="M 1204 228 H 1264" stroke="var(--emerald-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-e2)" data-anim="draw" />
+
+      <!-- Step 4: Decode -->
+      <rect x="1276" y="130" width="336" height="196" rx="16" fill="var(--emerald-fill)" stroke="none" />
+      <text x="1444" y="180" text-anchor="middle" fill="var(--emerald-text)" font-family="var(--font-mono)" font-size="16">04 · DECODE</text>
+      <text x="1444" y="232" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="28" font-weight="500">查表还原文字</text>
+      <text x="1444" y="282" text-anchor="middle" fill="var(--emerald-text)" font-family="var(--font-sans)" font-size="20">按百万 Token 计费</text>
+
+      <!-- Feedback loop: append & predict next -->
+      <path d="M 1444 326 V 474 H 536 V 338" stroke="var(--blue-stroke)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arr-b2)" data-anim="draw" />
+      <rect x="816" y="450" width="348" height="48" rx="24" fill="var(--blue-solid)" stroke="none" />
+      <text x="990" y="481" text-anchor="middle" fill="var(--blue-on-solid)" font-family="var(--font-sans)" font-size="20" font-weight="500">合并已输出词 · 循环预测</text>
+    </svg>
+  </div>
+</section>

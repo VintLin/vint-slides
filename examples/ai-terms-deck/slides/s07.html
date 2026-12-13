@@ -1,0 +1,56 @@
+<section class="slide" data-layout="before-after" data-theme="light" data-recipe="hairline-draw" data-title="三板斧选型与客服类比">
+  <header class="vs-header" style="margin-bottom: 20px;">
+    <div class="vs-kicker" data-anim="item">06 · PROMPT vs RAG vs FINE-TUNING</div>
+    <h2 class="vs-display" data-anim="item">从 Prompt 起步，RAG 与微调各管一头</h2>
+  </header>
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+    <svg viewBox="0 0 1640 620" width="1640" height="620" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-b7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+        </marker>
+        <marker id="arr-v7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
+        </marker>
+      </defs>
+
+      <!-- Top Entry: Prompt Engineering (lowest cost starting point) -->
+      <rect x="460" y="20" width="720" height="106" rx="18" fill="var(--blue-solid)" stroke="none" />
+      <text x="820" y="64" text-anchor="middle" fill="var(--blue-on-solid)" font-family="var(--font-sans)" font-size="28" font-weight="500">01 · Prompt 提示词</text>
+      <text x="820" y="102" text-anchor="middle" fill="var(--blue-on-solid)" font-family="var(--font-sans)" font-size="20" opacity="0.9">说清楚 · 最低成本起点</text>
+
+      <!-- Branching arrows to RAG & Fine-tuning -->
+      <path d="M 660 126 V 182 H 410 V 230" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b7)" data-anim="draw" />
+      <path d="M 980 126 V 182 H 1230 V 230" stroke="var(--violet-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-v7)" data-anim="draw" />
+
+      <text x="410" y="168" text-anchor="middle" fill="var(--blue-text)" font-family="var(--font-sans)" font-size="19" font-weight="500">缺实时 / 专业资料</text>
+      <text x="1230" y="168" text-anchor="middle" fill="var(--violet-text)" font-family="var(--font-sans)" font-size="19" font-weight="500">缺文风 / 隐性逻辑</text>
+
+      <!-- Left: RAG = Customer Service + Connected Computer -->
+      <rect x="60" y="242" width="700" height="330" rx="20" fill="var(--blue-fill)" stroke="none" />
+      <text x="110" y="302" fill="var(--blue-text)" font-family="var(--font-mono)" font-size="17">RAG · 明确「应该知道什么」</text>
+      <text x="110" y="362" fill="var(--ink)" font-family="var(--font-sans)" font-size="38" font-weight="500">给客服配一台联网电脑</text>
+
+      <rect x="110" y="408" width="286" height="60" rx="12" fill="var(--surface)" stroke="none" />
+      <text x="253" y="446" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="21">随时查最新知识库</text>
+
+      <rect x="424" y="408" width="286" height="60" rx="12" fill="var(--surface)" stroke="none" />
+      <text x="567" y="446" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="21">治截止时间与幻觉</text>
+
+      <text x="110" y="528" fill="var(--blue-text)" font-family="var(--font-sans)" font-size="21" font-weight="500">实时检索，不靠死记</text>
+
+      <!-- Right: Fine-tuning = Customer Service + Months of Training -->
+      <rect x="880" y="242" width="700" height="330" rx="20" fill="var(--violet-fill)" stroke="none" />
+      <text x="930" y="302" fill="var(--violet-text)" font-family="var(--font-mono)" font-size="17">FINE-TUNING · 明确「应该如何行动」</text>
+      <text x="930" y="362" fill="var(--ink)" font-family="var(--font-sans)" font-size="38" font-weight="500">给客服做数月深度内训</text>
+
+      <rect x="930" y="408" width="286" height="60" rx="12" fill="var(--surface)" stroke="none" />
+      <text x="1073" y="446" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="21">内化行话与语气</text>
+
+      <rect x="1244" y="408" width="286" height="60" rx="12" fill="var(--surface)" stroke="none" />
+      <text x="1387" y="446" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="21">固化格式与流程</text>
+
+      <text x="930" y="528" fill="var(--violet-text)" font-family="var(--font-sans)" font-size="21" font-weight="500">常与 Prompt / RAG 组合</text>
+    </svg>
+  </div>
+</section>

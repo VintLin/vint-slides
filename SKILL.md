@@ -5,27 +5,35 @@ description: Design and build single-file, offline-ready HTML presentation decks
 
 Build restrained, **light-first** HTML slide decks grounded in **hairline editorial minimalism**, a **fixed `1920×1080` stage**, and **content-semantic WAAPI motion** that works 100% offline via `file://`.
 
-## Core visual & motion invariants
+> **Scope**: Best for technical talks, architecture reviews, methodology decks, and developer product demos. Not intended for heavy editorial photography launches or collaborative `.pptx` editing.
 
-1. **`light-first` theme rhythm**: Default slides to Light (`#FFFFFF`, `#09090B` ink) and punctuate Cover, Chapter, Quote, or Closing slides with Dark (`#050505`, `#F4F4F5` ink). Never exceed 3 consecutive same-theme slides in decks ≥ 6 slides.
-2. **`2-weight cap` typography**: Use `Inter Variable` (with CJK fallback) and `DM Mono` strictly at weights `400` and `500` (`DM Mono` always `400`). Build hierarchy via projection scale, ink contrast, and negative space.
-3. **`1920×1080` fixed stage & flat surfaces**: Never write mobile reflow breakpoints or `display: none` slide toggles. Keep cards flat (no nested cards), enforce fill/stroke mutual exclusion (borderless macaron tint OR neutral surface with `1px` hairline border), and keep all content above `y = 1008px`.
-4. **Content-semantic motion**: Never repeat generic fade-up on every slide. Assign each slide one of the 11 semantic `data-recipe` animations (plus optional `data-morph-id` cross-slide FLIP anchors and `pipeline` step-through) with fail-open `motion-ready` and `prefers-reduced-motion` safety.
-5. **Fragment authoring + deterministic assembly**: Author compact `deck.json` + `slides/s01.html..sNN.html` fragments, then compile into a single offline HTML file via `scripts/build-deck.mjs`.
+## Core invariants
+
+1. **Visual-aid first & topology fidelity**: Slides are **visual aids for a spoken talk**, not printed documents—use minimal phrase tags and clear diagrams on screen, and put all spoken explanation in `notes`. Always lock a **layout-blind pure-content outline** before touching visuals. Preserve native topology and backbone diagrams, keep **one visual structure per slide** (split into 2 slides rather than stacking two structures), and never shoehorn content into fixed boxes.
+2. **`light-first` theme rhythm**: Default slides to Light (`#FFFFFF`, `#09090B` ink) and punctuate Cover, Chapter, Quote, or Closing slides with Dark (`#050505`, `#F4F4F5` ink) where natural narrative breathing calls for it (avoid > 3 consecutive same-theme slides in decks ≥ 6 slides when pacing allows).
+3. **`2-weight cap` typography**: Use `Inter Variable` (with CJK fallback) and `DM Mono` strictly at weights `400` and `500` (`DM Mono` always `400`). Build hierarchy via projection scale, ink contrast, and negative space.
+4. **`1920×1080` fixed stage & open-canvas discipline**: Never write mobile reflow breakpoints or `display: none` slide toggles. Default to **open-canvas composition** (typography, hairline rules, and full-stage inline SVGs directly on the canvas); use flat cards only when explicit grouping helps, enforce fill/stroke mutual exclusion, and keep all content above `y = 1008px`.
+5. **Content-semantic motion & deterministic assembly**: Assign each slide a semantic `data-recipe` (plus optional `data-morph-id` FLIP anchors and `pipeline` step-through) with fail-open `motion-ready` and `prefers-reduced-motion` safety. Author `deck.json` + `slides/s01.html..sNN.html` fragments and compile via `scripts/build-deck.mjs`.
 
 ## Workflow
 
 Execute in order. Satisfy each step's exit check before proceeding.
 
-### 1. Clarify scope, density, and narrative arc
-If ≥ 2 of (occasion/audience, slide count, density mode `speaker` vs `reading`, existing assets/brand) are unspecified, ask up to **3 concise questions** and stop. Otherwise lock a slide-by-slide outline specifying `layout (L01–L12)`, `theme (light|dark)`, `recipe`, and 1-line thesis per slide.
+### 1. Distill pure narrative & lock outline (Layout-Blind Hard Gate)
+If ≥ 2 of (occasion & audience, target duration/slide count, existing raw material or visual assets) are unspecified and cannot be inferred, ask up to **3 concise questions** in one message (ask about the **occasion**, never jargon like `speaker` vs `reading`) and stop.
 
-*Done when*: density mode (`speaker` or `reading`), slide count, theme rhythm, and layout/recipe plan are locked.
+Read [`references/content-storytelling.md`](references/content-storytelling.md) **only**—do **not** load layout blueprints or demo slides yet. First inspect any diagrams, SVGs, or screenshots referenced in the source material, flag backbone diagrams as **must-preserve visuals**, and measure section weights so slide allocation matches the source's real emphasis (standalone mechanisms get dedicated slides; short transitional paragraphs merge into notes—never flat 1:1 heading slicing). Distill raw input into a **3-Line Story Brief** (with **Section Budget Check** for long docs), run the **Delete / Organize / Transfer** pass, and present a **layout-blind pure-content outline table** (`Slide #`, `Purpose`, `Action Title`, `Core Proof / Native Topology`, and `Speaker Notes & Transition`) with **zero layout codes or visual quotas**.
 
-### 2. Author deck manifest and slide fragments
-Create `<deck-dir>/deck.json` (title, lang, density, speaker `notes`) and `<deck-dir>/slides/s01.html..sNN.html` using the 12 canonical skeletons in [`references/slide-layouts.md`](references/slide-layouts.md) and exact token variables from [`references/design-tokens.json`](references/design-tokens.json). Enforce `vint-draw` reduction & surface rules: ≤ 18 chars per card body, zero gray-filled cards, zero fake macOS window headers, no decorative English pills above Chinese headings, and exact top/bottom alignment across split columns. Assign visuals via the **3-Track split** in [`references/hairline-craft.md`](references/hairline-craft.md): **1–3 Track A live 3D Hairline figures** (`<script type="vint-figure">` using `window.VintHairline` with real physical features + `enter()` + hover), **Track B `vint-draw` labeled semantic diagrams** (`data-anim="draw"`), and **Track C clean typography/data/real media** (`.vs-media-slot` when screenshots are missing).
+**Hard Gate**: **Do NOT create `deck.json` or write any `slides/sNN.html` until the user explicitly approves the pure-content outline.** *(Bypass only if the user explicitly asks to skip outline approval or already supplies a locked slide-by-slide outline.)*
 
-*Done when*: every slide fragment declares `data-layout`, `data-theme`, `data-recipe`, and `data-title`, with clean audience-facing copy and zero leaked speaker cues.
+*Done when*: the user has approved the pure-content outline with locked density mode (`speaker` or `reading`), preserved backbone diagrams, Action Titles, and speaker-notes/transition cues.
+
+### 2. Compose bespoke slides from tokens & primitives
+Now read [`references/design-tokens.json`](references/design-tokens.json), [`references/slide-layouts.md`](references/slide-layouts.md), [`references/mece-topologies.md`](references/mece-topologies.md), [`references/data-charts.md`](references/data-charts.md), and [`references/hairline-craft.md`](references/hairline-craft.md). When authoring an `S06` topology SVG and the sibling `vint-draw` skill is present (`../011_vint-draw/references/blueprints/`), inspect the matching canonical `01`–`16` SVG blueprint as geometric demonstration before drawing. Create `<deck-dir>/deck.json` (title, lang, density, speaker `notes` with 3–5 cue bullets + transition per slide) and `<deck-dir>/slides/s01.html..sNN.html`.
+
+**Direct each slide by information type, then author bespoke**: route narrative beats/metrics/media to **5 Native Presentation Slides (`S01`–`S05`)** and route all processes, decision trees, architectures, comparisons, and matrices to **`S06` → 16 MECE Topologies (`references/mece-topologies.md`)**—allowing clean open-canvas typography without forced illustrations on tables/conclusions. Enforce **visual-aid copy ceilings** (`speaker` mode: ≤ 60 CN chars / ≤ 35 EN words of body copy per slide, **4–10 char phrase tags with zero prose sentences or `。`**, **one visual structure per slide**), **P + E on screen, Explain + Transition in notes**, and the Anti-Slop Blacklist (including zero kicker/title duplication) from [`references/content-storytelling.md`](references/content-storytelling.md). On `S06` topology slides, use `vint-draw` diagram grammar (solid accent entry pill, borderless macaron nodes, directed `marker-end` arrows, compact hairline micro-icons, zero box-in-box nesting) instead of prose-filled HTML cards. Assign visuals via the **3-Track split** in [`references/hairline-craft.md`](references/hairline-craft.md): **Track B `vint-draw` labeled semantic diagrams** (`data-anim="draw"`) for all backbone flowcharts/decision trees/mechanisms, **Track A live 3D Hairline figures** (`0–2` slides, strictly optional—skip if no natural physical metaphor exists), and **Track C clean open-canvas typography/data/real media** (`.vs-media-slot` when screenshots are missing).
+
+*Done when*: every slide fragment declares `data-layout`, `data-theme`, `data-recipe`, and `data-title`, faithfully renders the approved outline's topology and backbone diagrams, and keeps explanatory prose/stage cues strictly inside `deck.json` `notes`.
 
 ### 3. Wire semantic motion & cross-slide morphs
 Tag animated targets with explicit `data-anim` hooks matching each slide's `data-recipe` per [`references/motion-recipes.md`](references/motion-recipes.md). Add matching `data-morph-id` on 1–3 shared anchors across adjacent slides where continuity helps. Keep interactive workflows on `data-recipe="pipeline"`.
@@ -40,7 +48,7 @@ node scripts/build-deck.mjs <deck-dir>
 node scripts/verify-slides.mjs <deck-dir>/dist/index.html --strict --render <deck-dir>/verify
 ```
 
-Inspect rendered PNGs in `<deck-dir>/verify` with vision against the **3-question visual self-audit** in [`references/hairline-craft.md`](references/hairline-craft.md) (3-second blind recognition, zero floating/clipping parts, zero redundant plates) and all 10 gates in [`references/qa-checklist.md`](references/qa-checklist.md). Fix any geometry or visual defect and re-run.
+Inspect rendered PNGs in `<deck-dir>/verify` with vision against the **3-question visual self-audit** in [`references/hairline-craft-gates.md`](references/hairline-craft-gates.md) (3-second blind recognition, zero floating/clipping parts, zero redundant plates) and all 10 gates in [`references/qa-checklist.md`](references/qa-checklist.md). Fix any geometry or visual defect and re-run.
 
 *Done when*: `verify-slides.mjs --strict` exits `0` and all 10 binary checks pass.
 
@@ -51,9 +59,12 @@ Open or hand off `<deck-dir>/dist/index.html` with keyboard shortcut summary fro
 
 ## Reference pointers
 
+- [`references/content-storytelling.md`](references/content-storytelling.md) — **Read in Step 1.** Raw-source distillation, 3 narrative arcs (`Keynote` / `SCQA` / `Technical Walkthrough`), Action Title & PEE separation rules, Anti-Slop blacklist, and the Hard Outline Approval Gate template.
 - [`references/design-tokens.json`](references/design-tokens.json) — **Read in Step 2.** SSOT Light/Dark palette, 4-tone hairline ramp, macaron accents, `1920×1080` projection type scales, and motion tokens.
-- [`references/slide-layouts.md`](references/slide-layouts.md) — **Read in Step 2.** 12 canonical hairline slide layouts (`L01`–`L12`), density caps, theme rhythm, and fragment template.
-- [`references/hairline-craft.md`](references/hairline-craft.md) — **Read in Step 2 when drawing bespoke 3D/2D visuals.** 5 Hairline craft rules paired with `scripts/hairline-kernel.mjs` (inset creases, 16:9 proportions, zero 2D clipart).
+- [`references/slide-layouts.md`](references/slide-layouts.md) — **Read in Step 2.** 5 native presentation slide archetypes (`S01`–`S05`), Topology Stage (`S06`), density caps, theme rhythm, and fragment template.
+- [`references/mece-topologies.md`](references/mece-topologies.md) — **Read in Step 2.** Synced SSOT 16 MECE canonical information topologies (shared 1:1 with `vint-draw`) and recommended slide motion pairings.
+- [`references/data-charts.md`](references/data-charts.md) — **Read in Step 2 for quantitative slides (`S04`).** Synced SSOT 12 MECE Hairline data charts (`D01`–`D12`, incl. bold ring progress, pie, waterfall, radar, heatmap) with craft invariants.
+- [`references/hairline-craft.md`](references/hairline-craft.md) & [`references/hairline-craft-gates.md`](references/hairline-craft-gates.md) — **Read in Step 2 when drawing bespoke 3D/2D visuals.** 3-Track split and synced Hard Craft Gates paired with `scripts/hairline-kernel.mjs`.
 - [`references/motion-recipes.md`](references/motion-recipes.md) — **Read in Step 3.** 11 content-semantic WAAPI motion recipes, `data-anim` hooks, `data-morph-id` FLIP protocol, and reduced-motion/low-power safety.
 - [`references/qa-checklist.md`](references/qa-checklist.md) — **Read in Step 4.** 10 binary pass/fail release gates paired with `scripts/verify-slides.mjs`.
 - [`references/presenter-and-export.md`](references/presenter-and-export.md) — **Read in Step 5.** Keyboard shortcuts, overview grid, speaker notes drawer, `?capture=1`, and vector PDF export.

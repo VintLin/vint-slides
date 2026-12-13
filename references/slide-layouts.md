@@ -1,4 +1,4 @@
-# Slide Layouts & Composition (`L01`–`L12`)
+# Slide Composition: 5 Native Narrative Slides + 16 MECE Topologies
 
 Every slide in `vint-slides` renders on a fixed **`1920×1080`** stage scaled uniformly to fit any viewport. Never write `@media` reflow breakpoints for slide content; preserve 16:9 composition everywhere.
 
@@ -8,101 +8,76 @@ Choose one density mode in `deck.json` (`"density": "speaker" | "reading"`):
 
 | Mode | Use Case | Margins (`x / top / bottom`) | Bullets / Cards per Slide | Min Body Size |
 | :--- | :--- | :--- | :--- | :--- |
-| `speaker` (default) | Talks, keynotes, demo days | `120px / 88px / 104px` | 1–3 bullets or ≤ 4 cards | `26px` |
-| `reading` | Self-read decks, RFCs, reviews | `96px / 72px / 92px` | 4–6 bullets or ≤ 6 cards | `21px` |
+| `speaker` (default) | Talks, keynotes, demo days | `120px / 88px / 104px` | 1–3 bullets or ≤ 4 nodes | `26px` |
+| `reading` | Self-read decks, RFCs, reviews | `96px / 72px / 92px` | 4–6 bullets or ≤ 6 nodes | `21px` |
 
 **Theme rhythm**:
 - Default to `data-theme="light"` (`#FFFFFF`).
-- Use `data-theme="dark"` (`#050505`) deliberately for Cover (`L01`), Chapter Divider (`L02`), Quote (`L11`), or high-contrast Closing (`L12`) slides to create breathing room.
+- Use `data-theme="dark"` (`#050505`) deliberately for Cover (`S01`), Chapter Divider (`S02`), Thesis/Quote (`S03`), or Closing (`S05`) slides to create breathing room.
 - Never place more than **3 consecutive slides** on the same theme when the deck has ≥ 6 slides.
 
 ## Surface, Copy Budget & Visual Anchor Invariants
 
-1. **2-weight cap & font discipline** *(reused from `vint-draw` & `vint-ui-design`)*:
+1. **2-weight cap & font discipline** *(aligned with `vint-design-core`)*:
    - Sans stack: `"Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", ...` (never place Hiragino before PingFang SC).
    - Only weights `400` and `500` (`DM Mono` always `400`).
    - Reserve `DM Mono` strictly for indices, metrics, code, and keycaps. Pills (`.vs-pill`) and Chinese labels use **Sans (`500`)**; never place decorative English pills above Chinese headlines.
-2. **Strict copy reduction** *(reused from `vint-draw/references/visual-reduction.md`)*:
-   - Cover (`L01`) hero title: ≤ 10 Chinese chars (or ≤ 5 English words); subtitle ≤ 18 chars; **zero** prose paragraphs.
-   - Card body: **1 crisp phrase (≤ 18 Chinese chars / ≤ 12 English words)**. Main nodes per slide ≤ 5; whitespace ≥ 30%.
-   - Never leave a half-screen empty void next to text—pair headlines with a `vint-draw` 3D hairline motif, inline SVG diagram, keycap strip (`.vs-kbd-row`), or real screenshot.
+2. **Strict copy reduction & visual-aid ceiling** *(aligned with `vint-draw/references/visual-reduction.md`)*:
+   - Cover (`S01`) hero title: ≤ 10 Chinese chars (or ≤ 5 English words); subtitle ≤ 18 chars; **zero** prose paragraphs.
+   - `speaker` mode body budget: **≤ 60 Chinese chars (≤ 35 English words) total non-headline copy per slide**; node/card copy uses **4–10 char phrase tags** (`句转词`, zero full prose sentences or `。`). Move all verbal explanation to `deck.json` `notes`.
+   - **One visual structure per slide**: never stack two distinct structures (e.g., a 5-row table + a 3-step loop) on one slide—split into 2 lighter slides. Main nodes per slide ≤ 5; whitespace ≥ 30%.
+   - Never leave a half-screen empty void next to text—pair headlines with a bespoke 3D hairline object, MECE inline SVG diagram, keycap strip (`.vs-kbd-row`), or real screenshot.
 3. **Zero canned presets — bespoke hairline visuals (`One figure, one idea`)**:
-   Do NOT stamp reusable icon presets across slides. For every slide that needs a visual anchor, either:
-   - Author a bespoke **2D hairline SVG** inline (`1px` stroke, `--hl-*` + `--*-fill` tokens, `data-anim="draw"`), OR
-   - Compose a **topic-specific 3D isometric SVG** using the pure geometry primitives in `scripts/hairline-kernel.mjs` (`createCamera`, `fitCamera`, `proj`, `facing`, `isoSlab`, `isoCylinder`, `openPath`, `seg`) and inline the resulting `<svg class="vs-motif-svg">` directly on transparent canvas or a pure `--surface` `.vs-card` (never wrap in fake macOS `○○○` browser chrome or gray topbars).
-4. **Card fill/stroke mutual exclusion & no gray cards** *(reused from `vint-draw/references/hairline-motifs.md`)*:
+   Follow [`references/hairline-craft-gates.md`](hairline-craft-gates.md). Author either a **Track B MECE 2D hairline SVG** inline (`1px` stroke, `--hl-*` + `--*-fill` tokens, `data-anim="draw"`), OR a **Track A topic-specific 3D isometric figure** using `scripts/hairline-kernel.mjs` / `window.VintHairline` directly on transparent canvas or a pure `--surface` `.vs-card` (never fake macOS `○○○` chrome or gray topbars).
+4. **Card fill/stroke mutual exclusion & no gray cards**:
    Every `.vs-card` uses **either** pure `--surface` (`#FFFFFF` Light / `#111113` Dark) + `1px solid var(--line-strong)` **or** a borderless macaron tint (`.vs-tint-blue`, `.vs-tint-emerald`, `.vs-tint-amber`, `.vs-tint-rose`, `.vs-tint-violet`). **Zero gray-filled cards** and **zero tinted fill + border**.
 5. **Sibling & multi-column alignment**:
    Adjacent columns (e.g., left stack + right motif) MUST share `align-items: stretch` so their top and bottom edges align pixel-for-pixel.
 6. **No nested cards**: Use one `.vs-frame` with `1px solid var(--line)` horizontal `.vs-divider` rules instead of cards inside cards.
-7. **70%+ neutral structure**: Reserve macaron tints and `--marker` (`#FFD43B`) for focal data points—max 1 highlighted card per sibling group.
+7. **70%+ neutral structure**: Reserve macaron tints and `--marker` (`#FFD43B`) for focal data points—max 1 highlighted node per sibling group.
 8. **Real assets or honest media slots**: Never fabricate fake UI screenshots. When a real screenshot is missing, place a clean `.vs-media-slot` with `data-media-slot="slot-name"` and concise caption.
 9. **Nav safe zone**: Keep all slide content above `y = 1008px` (`72px` bottom clearance for subtle floating controls).
 
 ---
 
-## Canonical 12-Layout Registry
+## Part 1: 5 Native Presentation Slides (`S01`–`S05`)
 
-Each slide fragment lives in `slides/sNN.html` and wraps its markup in a single `<section class="slide" ...>` with `data-layout`, `data-theme`, and `data-recipe`.
+Use these 5 native HTML archetypes **only** for presentation-specific narrative beats, quantitative charts, and real media that cannot be expressed as an information diagram:
 
-### `L01` — Landing Cover (`hero`)
+### `S01` — Cover (`data-layout="cover"`, legacy `L01`)
 - **Use**: Deck title slide. Never leave the right half as an empty void.
-- **Structure**: Top `.vs-meta-bar` (brand + format) → `.vs-hero-split`: left `.vs-hero-copy` (short `.vs-hero-title` + `1px` `.vs-rule` + 1-line micro-subtitle, no decorative English pills above Chinese titles) + right `.vs-hero-visual` (bespoke transparent-plate 2D/3D hairline figure composed for the deck's topic via `scripts/hairline-kernel.mjs`) → bottom `.vs-index-rail` (3 short metadata anchors).
+- **Structure**: Top `.vs-meta-bar` (brand + format) → `.vs-hero-split`: left `.vs-hero-copy` (short `.vs-hero-title` + `1px` `.vs-rule` + 1-line micro-subtitle) + right `.vs-hero-visual` (bespoke transparent-plate 2D/3D hairline figure via `window.VintHairline` or inline SVG) → bottom `.vs-index-rail` (3 short metadata anchors).
 - **Recipe**: `data-recipe="hero"`.
 
-### `L02` — Chapter Divider (`hero`)
-- **Use**: Section transition (`01 / 02 / 03`).
+### `S02` — Chapter Divider (`data-layout="divider"`, legacy `L02`)
+- **Use**: Section transition (`01 / 02 / 03`) to create pacing and theme contrast.
 - **Structure**: Oversized mono section number (`140px`, `--muted`) + `1px` `.vs-rule` (`data-anim="rule"`) + display title + 1-line thesis.
 - **Recipe**: `data-recipe="hero"`.
 
-### `L03` — Thesis & 3-Column Hairline Grid (`cascade`)
-- **Use**: 3–4 parallel pillars, principles, or takeaways.
-- **Structure**: Top `.vs-header` (mono kicker + `.vs-display`) → `.vs-grid-3` (or `.vs-grid-4`) with equal-height `.vs-card` siblings.
-- **Recipe**: `data-recipe="cascade"`.
-
-### `L04` — Split Mirror Comparison (`split-mirror`)
-- **Use**: Before/After, Problem/Solution, Option A vs Option B.
-- **Structure**: `.vs-header` → `.vs-split` (`1fr 1px 1fr`) with `[data-anim="left"]`, center `.vs-vrule` (`data-anim="vrule"`), and `[data-anim="right"]`.
-- **Recipe**: `data-recipe="split-mirror"`.
-
-### `L05` — Architecture Stack (`stack-build`)
-- **Use**: 3-layer system stack (e.g., Interface / Engine / Storage).
-- **Structure**: `.vs-header` → `.vs-stack` containing `[data-anim="stack-top"]`, `[data-anim="stack-mid"]` (highlighted focal layer), and `[data-anim="stack-bottom"]`.
-- **Recipe**: `data-recipe="stack-build"`.
-
-### `L06` — Metric Towers (`measure-up`)
-- **Use**: 3–4 headline KPIs or benchmark comparisons.
-- **Structure**: `.vs-header` → `.vs-towers` where each column has `[data-anim="tower"]` (vertical bar scaled from bottom), `[data-anim="kpi"]` (`tabular-nums`), and label.
-- **Recipe**: `data-recipe="measure-up"`.
-
-### `L07` — Horizontal Bar Breakdown (`bar-grow`)
-- **Use**: Ranked metrics, latency budgets, distribution breakdown.
-- **Structure**: `.vs-header` → `.vs-bars` rows, each with label, track containing `.vs-bar-fill` (`data-anim="bar"` with inline `--pct: 78%`), and trailing mono value (`data-anim="value"`).
-- **Recipe**: `data-recipe="bar-grow"`.
-
-### `L08` — Interactive Step Pipeline (`pipeline`)
-- **Use**: Multi-step workflow (3–5 steps) walked through live with `→` / `Space`.
-- **Structure**: `.vs-header` → `.vs-pipeline` alternating `[data-anim="step"]` cards and `[data-anim="arrow"]` hairline connectors. Never leave tall stretched step cards half-empty: give each card a 3-zone vertical rhythm (`justify-content: space-between`) with top title/1-line copy, middle `vint-draw` motif or mini metric, and bottom `.vs-divider` mono artifact/status tag.
-- **Recipe**: `data-recipe="pipeline"`.
-
-### `L09` — Inline `$vint-draw` Diagram Stage (`hairline-draw`)
-- **Use**: Technical architecture, state machine, or isometric hairline figure alongside brief annotations.
-- **Structure**: `.vs-header` → `.vs-diagram-split` (62% inline SVG stage + 38% annotation rail) or full-width `.vs-diagram-stage`. Tag SVG paths/lines/rects to draw with `data-anim="draw"`.
-- **Recipe**: `data-recipe="hairline-draw"`.
-
-### `L10` — Matrix / Feature Grid (`matrix-wave`)
-- **Use**: 6 or 8 compact items (2×3 or 2×4) or clean borderless hairline table (`.vs-table`).
-- **Structure**: `.vs-header` → `.vs-matrix` with `data-row` and `data-col` on each `.vs-cell` (`data-anim="cell"`).
-- **Recipe**: `data-recipe="matrix-wave"`.
-
-### `L11` — Editorial Quote / Thesis (`quote-beat`)
+### `S03` — Editorial Thesis / Quote (`data-layout="thesis"`, legacy `L11`)
 - **Use**: Single memorable argument, customer quote, or turning point.
 - **Structure**: Centered or left-weighted generous whitespace (≥ 45% empty) with 2–4 `[data-anim="line"]` lines (optional `<mark class="vs-mark" data-anim="mark">` highlight) and mono attribution.
 - **Recipe**: `data-recipe="quote-beat"`.
 
-### `L12` — Media Showcase or Closing (`media-settle` / `hero`)
-- **Use**: Full-bleed or framed product screenshot (`.vs-media-frame` with `[data-anim="media"]`), or final takeaway + QR/link closing slide.
-- **Recipe**: `data-recipe="media-settle"` (for media) or `data-recipe="hero"` (for closing).
+### `S04` — Quantitative Metrics (`data-layout="metrics"` or `<chart-slug>`, legacy `L06` / `L07`)
+- **Use**: Any quantitative story—KPIs, target gauges, composition, rankings, trends, attribution, multi-axis profiles, or exact lookup tables.
+- **Route to 12 MECE Data Charts**: Pick the exact chart (`D01`–`D12`: `kpi-strip`, `bold-ring`, `pie-chart`, `stacked-strip`, `bar-rank`, `delta-bridge`, `trend-line`, `waterfall`, `scatter-pareto`, `radar-profile`, `heatmap-matrix`, `metric-table`) and its matching `data-recipe` from **[`references/data-charts.md`](data-charts.md)** (synced from `vint-design-core`).
+- **Native CSS helpers** (when using HTML towers/bars): `.vs-towers` (`data-recipe="measure-up"`) or `.vs-bars` (`data-recipe="bar-grow"`); for SVG charts (`bold-ring`, `pie-chart`, `trend-line`, `waterfall`, `delta-bridge`, `scatter-pareto`, `radar-profile`), render inline SVG on `.vs-diagram-stage` with `data-anim="draw"` / `cascade` / `measure-up`.
+
+### `S05` — Media Showcase or Closing (`data-layout="media"` / `"closing"`, legacy `L12`)
+- **Use**: Real product screenshot (`.vs-media-frame` with `[data-anim="media"]`, `data-recipe="media-settle"`), or final takeaway + QR/link closing slide (`data-recipe="hero"`).
+
+---
+
+## Part 2: `S06` — MECE Topology Stage (Routes to 16 Canonical Topologies)
+
+For **all** process, flow, architecture, comparison, matrix, and multi-point slides—**do NOT force content into rigid 3-column CSS boxes**. Instead, route the slide to the exact matching topology in **[`references/mece-topologies.md`](mece-topologies.md)** (synced from `vint-design-core` and shared 1:1 with `vint-draw`'s 16 SVG blueprints):
+
+- Set `data-layout="<topology-slug>"` (e.g. `decision-flowchart`, `layered-stack`, `sequence-swimlane`, `before-after`, `orchestration-loop`, `quadrant-matrix`, `funnel-pipeline`). When the sibling `vint-draw` skill is installed (`../011_vint-draw/references/blueprints/`), inspect the matching `01`–`16` SVG blueprint for proven node/arrow geometry and scale to `1920×1080`.
+- Render the diagram directly on the `1920×1080` open stage using **full-width `.vs-diagram-stage`** (preferred for complex topologies) or **`62/38` `.vs-diagram-split`** (inline SVG + concise annotation rail).
+- Scale diagram text to projection legibility (`≥ 18px` labels, `≥ 22px` node titles in `1920×1080` coordinates), use `vint-draw` grammar (**solid accent entry pills, borderless macaron nodes, directed `marker-end` arrows, compact hairline micro-icons, zero box-in-box nesting**), and pair with the recommended `data-recipe` from `mece-topologies.md` (`hairline-draw` with `data-anim="draw"`, `pipeline` for step-through, `split-mirror`, `stack-build`, `matrix-wave`, or `cascade`).
+
+*(Backward compatibility: legacy `build-deck.mjs` utility classes `.vs-grid-3`, `.vs-split`, `.vs-stack`, `.vs-pipeline`, `.vs-matrix` and `L01`–`L12` layout slugs remain supported so existing decks build without breakage, but new slides should default to the `S01`–`S05` + `16 MECE Topologies` model.)*
 
 ---
 
@@ -111,18 +86,16 @@ Each slide fragment lives in `slides/sNN.html` and wraps its markup in a single 
 Each `slides/s01.html` is a standalone fragment (optional `<style>` block is auto-scoped to `.slide[data-slide="1"]` by `build-deck.mjs`):
 
 ```html
-<section class="slide" data-layout="L03" data-theme="light" data-recipe="cascade" data-title="Three Principles">
+<section class="slide" data-layout="decision-flowchart" data-theme="light" data-recipe="hairline-draw" data-title="Routing Gate">
   <header class="vs-header">
-    <div class="vs-kicker" data-anim="item">01 · PRINCIPLES</div>
-    <h2 class="vs-display" data-anim="item" data-morph-id="section-title">Restrained hairline clarity</h2>
+    <div class="vs-kicker" data-anim="item">02 · ARCHITECTURE</div>
+    <h2 class="vs-display" data-anim="item" data-morph-id="section-title">Route by topology, not card boxes</h2>
   </header>
-  <div class="vs-grid-3">
-    <article class="vs-card" data-anim="item">
-      <div class="vs-card-num">01</div>
-      <h3 class="vs-card-title">Fixed 16:9 stage</h3>
-      <p class="vs-card-body">Consistent geometry across projectors, laptops, and PDF export.</p>
-    </article>
-    <!-- 2 more symmetric sibling cards -->
+  <div class="vs-diagram-stage">
+    <svg viewBox="0 0 1680 680" class="vs-svg" role="img" aria-label="Decision flowchart">
+      <!-- Author directly from the matching topology in references/mece-topologies.md -->
+      <!-- Tag paths/connectors with data-anim="draw" for hairline-draw animation -->
+    </svg>
   </div>
 </section>
 ```

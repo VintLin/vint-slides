@@ -1,0 +1,67 @@
+<section class="slide" data-layout="orchestration-loop" data-theme="light" data-recipe="hairline-draw" data-title="Agent 编排架构">
+  <header class="vs-header" style="margin-bottom: 20px;">
+    <div class="vs-kicker" data-anim="item">09 · AGENT ORCHESTRATION</div>
+    <h2 class="vs-display" data-anim="item">装上记忆与工具成 Agent：两大经典编排</h2>
+  </header>
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+    <svg viewBox="0 0 1640 620" width="1640" height="620" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-b10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+        </marker>
+        <marker id="arr-e10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+        </marker>
+      </defs>
+
+      <!-- Center divider -->
+      <line x1="820" y1="24" x2="820" y2="596" stroke="var(--line-strong)" stroke-width="1" />
+
+      <!-- LEFT: ReAct Loop -->
+      <rect x="44" y="28" width="220" height="44" rx="22" fill="var(--blue-fill)" stroke="none" />
+      <text x="154" y="57" text-anchor="middle" fill="var(--blue-text)" font-family="var(--font-mono)" font-size="18">REACT LOOP</text>
+      <text x="44" y="122" fill="var(--ink)" font-family="var(--font-sans)" font-size="34" font-weight="500">边想边做 · 动态试探</text>
+
+      <!-- 3-node cycle -->
+      <rect x="260" y="180" width="280" height="84" rx="16" fill="var(--blue-solid)" stroke="none" />
+      <text x="400" y="231" text-anchor="middle" fill="var(--blue-on-solid)" font-family="var(--font-sans)" font-size="25" font-weight="500">思考 Thought</text>
+
+      <path d="M 540 222 H 644 V 352" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b10)" data-anim="draw" />
+
+      <rect x="460" y="364" width="290" height="84" rx="16" fill="var(--blue-fill)" stroke="none" />
+      <text x="605" y="415" text-anchor="middle" fill="var(--blue-text)" font-family="var(--font-sans)" font-size="25" font-weight="500">行动 Action</text>
+
+      <path d="M 460 406 H 352" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b10)" data-anim="draw" />
+
+      <rect x="44" y="364" width="296" height="84" rx="16" stroke="var(--line-strong)" stroke-width="1.3" data-anim="draw" />
+      <text x="192" y="415" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="25" font-weight="500">观察 Observation</text>
+
+      <path d="M 192 364 V 222 H 248" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b10)" data-anim="draw" />
+
+      <text x="400" y="544" text-anchor="middle" fill="var(--muted)" font-family="var(--font-sans)" font-size="21">适合实时反馈、动态调整任务</text>
+
+      <!-- RIGHT: Plan-and-Execute -->
+      <rect x="884" y="28" width="290" height="44" rx="22" fill="var(--emerald-fill)" stroke="none" />
+      <text x="1029" y="57" text-anchor="middle" fill="var(--emerald-text)" font-family="var(--font-mono)" font-size="18">PLAN-AND-EXECUTE</text>
+      <text x="884" y="122" fill="var(--ink)" font-family="var(--font-sans)" font-size="34" font-weight="500">先画蓝图 · 再按步执行</text>
+
+      <rect x="940" y="180" width="580" height="82" rx="16" fill="var(--emerald-solid)" stroke="none" />
+      <text x="1230" y="230" text-anchor="middle" fill="var(--emerald-on-solid)" font-family="var(--font-sans)" font-size="25" font-weight="500">1. 规划阶段 Planner · 拆解全步骤</text>
+
+      <path d="M 1230 262 V 298" stroke="var(--emerald-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-e10)" data-anim="draw" />
+
+      <rect x="940" y="310" width="580" height="82" rx="16" fill="var(--emerald-fill)" stroke="none" />
+      <text x="1230" y="360" text-anchor="middle" fill="var(--emerald-text)" font-family="var(--font-sans)" font-size="25" font-weight="500">2. 执行阶段 Executor · 调工具落步</text>
+
+      <path d="M 1230 392 V 428" stroke="var(--emerald-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-e10)" data-anim="draw" />
+
+      <rect x="940" y="440" width="580" height="82" rx="16" stroke="var(--emerald-stroke)" stroke-width="1.3" data-anim="draw" />
+      <text x="1230" y="490" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="25" font-weight="500">3. 评估重规划 Replan · 动态修正</text>
+
+      <!-- Replan return loop -->
+      <path d="M 1520 481 H 1576 V 221 H 1532" stroke="var(--emerald-stroke)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arr-e10)" data-anim="draw" />
+
+      <text x="1230" y="572" text-anchor="middle" fill="var(--muted)" font-family="var(--font-sans)" font-size="21">适合长链路、强结构复杂任务</text>
+    </svg>
+  </div>
+</section>

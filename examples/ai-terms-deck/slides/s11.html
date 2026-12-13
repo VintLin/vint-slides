@@ -1,0 +1,89 @@
+<section class="slide" data-layout="quadrant-matrix" data-theme="light" data-recipe="cascade" data-title="上下文工程四策略">
+  <style>
+    .ce-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 28px;
+      flex: 1;
+      margin-top: 12px;
+    }
+    .ce-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 36px 40px;
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+    .ce-card-tint {
+      border: none;
+      background: var(--blue-fill);
+    }
+  </style>
+
+  <header class="vs-header">
+    <div class="vs-kicker" data-anim="item">10 · CONTEXT ENGINEERING</div>
+    <h2 class="vs-display" data-anim="item">上下文工程用四招，把有限窗口喂到最准</h2>
+  </header>
+
+  <div class="ce-grid">
+    <!-- 01 Saving -->
+    <article class="ce-card" data-anim="item">
+      <div>
+        <div class="vs-mono" style="font-size: 16px; color: var(--muted); margin-bottom: 10px;">01 · SAVING</div>
+        <h3 style="font-size: 36px; font-weight: 500; color: var(--ink); margin-bottom: 12px;">保存</h3>
+        <div style="font-size: 22px; color: var(--body);">长期记忆持久化进向量库</div>
+      </div>
+      <svg viewBox="0 0 92 92" width="92" height="92" fill="none">
+        <ellipse cx="46" cy="24" rx="28" ry="11" stroke="var(--hl-hi)" stroke-width="1.4" />
+        <path d="M 18 24 V 66 C 18 72, 74 72, 74 66 V 24" stroke="var(--hl-hi)" stroke-width="1.4" />
+        <ellipse cx="46" cy="46" rx="22" ry="8" fill="var(--blue-fill)" stroke="none" />
+      </svg>
+    </article>
+
+    <!-- 02 Selection (Focal) -->
+    <article class="ce-card ce-card-tint" data-anim="item">
+      <div>
+        <div class="vs-mono" style="font-size: 16px; color: var(--blue-text); margin-bottom: 10px;">02 · SELECTION</div>
+        <h3 style="font-size: 36px; font-weight: 500; color: var(--ink); margin-bottom: 12px;">选择</h3>
+        <div style="font-size: 22px; color: var(--blue-text);">用 RAG 精准召回相关片段</div>
+      </div>
+      <svg viewBox="0 0 92 92" width="92" height="92" fill="none">
+        <rect x="14" y="16" width="64" height="14" rx="5" fill="var(--surface)" stroke="none" />
+        <rect x="14" y="38" width="64" height="16" rx="5" fill="var(--blue-solid)" stroke="none" />
+        <rect x="14" y="62" width="64" height="14" rx="5" fill="var(--surface)" stroke="none" />
+      </svg>
+    </article>
+
+    <!-- 03 Compression -->
+    <article class="ce-card" data-anim="item">
+      <div>
+        <div class="vs-mono" style="font-size: 16px; color: var(--amber-text); margin-bottom: 10px;">03 · COMPRESSION</div>
+        <h3 style="font-size: 36px; font-weight: 500; color: var(--ink); margin-bottom: 12px;">压缩</h3>
+        <div style="font-size: 22px; color: var(--body);">摘要早期历史，剔除冗余</div>
+      </div>
+      <svg viewBox="0 0 92 92" width="92" height="92" fill="none">
+        <rect x="12" y="16" width="68" height="12" rx="4" stroke="var(--hl-edge)" stroke-width="1.3" />
+        <rect x="22" y="40" width="48" height="14" rx="5" fill="var(--amber-fill)" stroke="none" />
+        <rect x="12" y="66" width="68" height="12" rx="4" stroke="var(--hl-edge)" stroke-width="1.3" />
+      </svg>
+    </article>
+
+    <!-- 04 Isolation -->
+    <article class="ce-card" data-anim="item">
+      <div>
+        <div class="vs-mono" style="font-size: 16px; color: var(--emerald-text); margin-bottom: 10px;">04 · ISOLATION</div>
+        <h3 style="font-size: 36px; font-weight: 500; color: var(--ink); margin-bottom: 12px;">隔离</h3>
+        <div style="font-size: 22px; color: var(--body);">多任务隔离，防串话与泄密</div>
+      </div>
+      <svg viewBox="0 0 92 92" width="92" height="92" fill="none">
+        <rect x="12" y="20" width="28" height="52" rx="7" stroke="var(--hl-hi)" stroke-width="1.4" />
+        <line x1="46" y1="12" x2="46" y2="80" stroke="var(--emerald-stroke)" stroke-width="1.6" stroke-dasharray="4 4" />
+        <rect x="52" y="20" width="28" height="52" rx="7" fill="var(--emerald-fill)" stroke="none" />
+      </svg>
+    </article>
+  </div>
+</section>

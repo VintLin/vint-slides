@@ -15,6 +15,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { checkHairlineSvgMarkup } from "./hairline-craft-rules.mjs";
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -71,8 +72,8 @@ function runStaticChecks(src) {
   if (/\bvs-ui-topbar\b/.test(src)) {
     issues.push({ slide: 0, level: "error", msg: "Fake macOS window header .vs-ui-topbar is forbidden (place motifs on transparent or pure --surface .vs-card)" });
   }
-  if (/class\s*[:=]\s*["'][^"']*\bhl-(?:sil|hi-plate|lo-plate|plate)\b[^"']*["'][^}>]*\bfill\s*[:=]\s*["']none["']/i.test(src)) {
-    issues.push({ slide: 0, level: "error", msg: "CSS .hl-sil/.hl-*-plate overrides fill=\"none\" (breaks hollow 3D perspective); use stroke-only .hl-edge-line/.hl-hi-line/.hl-lo-line" });
+  for (const craftIssue of checkHairlineSvgMarkup(src, { checkScriptAttrSyntax: true })) {
+    issues.push({ slide: 0, level: craftIssue.level, msg: craftIssue.msg });
   }
   const slideTags = [...src.matchAll(/<section\b[^>]*\bclass="[^"]*\bslide\b[^"]*"[^>]*>/gi)].map((m) => m[0]);
   if (slideTags.length === 0) {
@@ -193,10 +194,89 @@ function runDomAudit(chrome, htmlPath, slideFilter) {
       issues.push({ level: "warn", msg: \`NAV-SAFE-BREACH: lowest element reaches y=\${Math.round(maxBottom)}px (safe limit 1008px)\` });
     }
 
+    // Inline SVG internal geometry audit (text overlap, box overflow, canvas clip, 2-weight cap)
+    for (const svg of Array.from(s.querySelectorAll("svg"))) {
+      const svgRect = svg.getBoundingClientRect();
+      if (svgRect.width === 0 || svgRect.height === 0) continue;
+      const rel = (el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left - svgRect.left, y: r.top - svgRect.top, width: r.width, height: r.height };
+      };
+      const svgTexts = Array.from(svg.querySelectorAll("text"))
+        .filter((el) => el.dataset.ignoreAudit !== "true")
+        .map((el) => ({ el, text: (el.textContent || "").trim().replace(/\\s+/g, " "), b: rel(el), cs: getComputedStyle(el) }))
+        .filter((t) => t.text.length > 0 && t.b.width > 0 && t.b.height > 0);
+      if (svgTexts.length === 0) continue;
+
+      const svgRects = Array.from(svg.querySelectorAll("rect"))
+        .filter((el) => el.dataset.ignoreAudit !== "true")
+        .map((el) => ({ el, b: rel(el) }))
+        .filter((r) => r.b.width > 24 && r.b.height > 14 && !(r.b.width >= svgRect.width * 0.92 && r.b.height >= svgRect.height * 0.92));
+
+      for (let i = 0; i < svgTexts.length; i++) {
+        const a = svgTexts[i];
+        const fw = Number(a.cs.fontWeight);
+        if (Number.isFinite(fw) && fw >= 600) {
+          issues.push({ level: "error", msg: \`SVG-FONT-WEIGHT-CAP: font-weight=\${fw} on "\${a.text.slice(0, 24)}"\` });
+        }
+        for (let j = i + 1; j < svgTexts.length; j++) {
+          const b = svgTexts[j];
+          const ox = Math.min(a.b.x + a.b.width, b.b.x + b.b.width) - Math.max(a.b.x, b.b.x);
+          const oy = Math.min(a.b.y + a.b.height, b.b.y + b.b.height) - Math.max(a.b.y, b.b.y);
+          if (ox > 0.5 && oy > 0.5) {
+            issues.push({ level: "error", msg: \`SVG-TEXT-OVERLAP (\${ox.toFixed(1)}×\${oy.toFixed(1)}px): "\${a.text}" vs "\${b.text}"\` });
+          }
+        }
+        const tcx = a.b.x + a.b.width / 2;
+        const tcy = a.b.y + a.b.height / 2;
+        const enclosing = svgRects
+          .filter((r) => tcx >= r.b.x - 4 && tcx <= r.b.x + r.b.width + 4 && tcy >= r.b.y - 2 && tcy <= r.b.y + r.b.height + 2)
+          .sort((u, v) => (u.b.width * u.b.height) - (v.b.width * v.b.height));
+        if (enclosing.length > 0) {
+          const r = enclosing[0];
+          const padL = a.b.x - r.b.x;
+          const padR = (r.b.x + r.b.width) - (a.b.x + a.b.width);
+          const padT = a.b.y - r.b.y;
+          const padB = (r.b.y + r.b.height) - (a.b.y + a.b.height);
+          if (padL < -1 || padR < -1 || padT < -1 || padB < -1) {
+            issues.push({ level: "error", msg: \`SVG-OVERFLOW-BOX: "\${a.text}" (padL=\${padL.toFixed(1)}, padR=\${padR.toFixed(1)})\` });
+          } else if (padL < 6 || padR < 6) {
+            issues.push({ level: "warn", msg: \`SVG-TIGHT-PAD-X: "\${a.text}" (padL=\${padL.toFixed(1)}, padR=\${padR.toFixed(1)})\` });
+          }
+        }
+        if (a.b.x < -1 || a.b.x + a.b.width > svgRect.width + 1 || a.b.y < -1 || a.b.y + a.b.height > svgRect.height + 1) {
+          issues.push({ level: "error", msg: \`SVG-CANVAS-CLIP: "\${a.text}" extends outside <svg> bounds\` });
+        }
+      }
+    }
+
     const layout = s.getAttribute("data-layout") || "";
     const contentHeight = Math.max(0, maxBottom - minTop);
-    if (!["L01", "L02", "L11"].includes(layout) && contentHeight < 180) {
+    if (!["L01", "L02", "L11", "cover", "divider", "thesis", "closing"].includes(layout) && contentHeight < 180) {
       issues.push({ level: "warn", msg: \`SPARSE-SLIDE: content height only \${Math.round(contentHeight)}px\` });
+    }
+
+    // Speaker-mode visual-aid copy budget & prose-sentence gate
+    const density = document.body.getAttribute("data-density") || "speaker";
+    if (density === "speaker") {
+      const clone = s.cloneNode(true);
+      clone.querySelectorAll(".vs-header, .vs-meta-bar, .vs-index-rail, .vs-kbd-row, script, style").forEach((el) => el.remove());
+      const rawText = (clone.textContent || "").replace(/\\s+/g, " ").trim();
+      const cjkCount = (rawText.match(/[\\u4e00-\\u9fff]/g) || []).length;
+      const enWords = (rawText.replace(/[\\u4e00-\\u9fff]/g, " ").match(/[A-Za-z0-9]+/g) || []).length;
+      const bodyUnits = cjkCount + enWords;
+      if (bodyUnits > 120) {
+        issues.push({ level: "warn", msg: \`SPEAKER-COPY-OVERLOAD: \${bodyUnits} body chars/words (target <=60, hard limit 120 in speaker mode; move details to notes or split slide)\` });
+      }
+      const proseNodes = Array.from(s.querySelectorAll("p"));
+      for (const p of proseNodes) {
+        if (p.closest(".vs-header") || p.classList.contains("vs-subtitle")) continue;
+        const txt = (p.textContent || "").trim();
+        const pCjk = (txt.match(/[\\u4e00-\\u9fff]/g) || []).length;
+        if (pCjk > 22 && txt.includes("。")) {
+          issues.push({ level: "warn", msg: \`SPEAKER-PROSE-SENTENCE: \${pCjk} CN chars with period ("\${txt.slice(0, 24)}...") — compress to phrase tag & move prose to notes\` });
+        }
+      }
     }
 
     report.push({ slide: n, layout, recipe: s.getAttribute("data-recipe") || "", maxBottom: Math.round(maxBottom), issues });

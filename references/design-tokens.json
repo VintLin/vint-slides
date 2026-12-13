@@ -10,8 +10,16 @@
     "height": 1080,
     "aspectRatio": "16:9",
     "padding": {
-      "speaker": { "x": 120, "top": 88, "bottom": 104 },
-      "reading": { "x": 96, "top": 72, "bottom": 92 }
+      "speaker": {
+        "x": 120,
+        "top": 88,
+        "bottom": 104
+      },
+      "reading": {
+        "x": 96,
+        "top": 72,
+        "bottom": 92
+      }
     },
     "navSafeBottomPx": 72,
     "maxConsecutiveSameTheme": 3
@@ -33,24 +41,101 @@
     },
     "scale": {
       "speaker": {
-        "hero": { "size": "96px", "weight": 500, "lineHeight": 1.08, "letterSpacing": "-0.03em" },
-        "display": { "size": "68px", "weight": 500, "lineHeight": 1.14, "letterSpacing": "-0.025em" },
-        "title": { "size": "44px", "weight": 500, "lineHeight": 1.24, "letterSpacing": "-0.015em" },
-        "subtitle": { "size": "30px", "weight": 400, "lineHeight": 1.48, "letterSpacing": "-0.005em" },
-        "body": { "size": "26px", "weight": 400, "lineHeight": 1.58 },
-        "kpi": { "size": "156px", "weight": 400, "lineHeight": 1.0, "letterSpacing": "-0.04em" },
-        "meta": { "size": "17px", "weight": 400, "lineHeight": 1.35, "letterSpacing": "0.02em" },
-        "micro": { "size": "15px", "weight": 400, "lineHeight": 1.3, "letterSpacing": "0.04em" }
+        "hero": {
+          "size": "96px",
+          "weight": 500,
+          "lineHeight": 1.08,
+          "letterSpacing": "-0.03em"
+        },
+        "display": {
+          "size": "68px",
+          "weight": 500,
+          "lineHeight": 1.14,
+          "letterSpacing": "-0.025em"
+        },
+        "title": {
+          "size": "44px",
+          "weight": 500,
+          "lineHeight": 1.24,
+          "letterSpacing": "-0.015em"
+        },
+        "subtitle": {
+          "size": "30px",
+          "weight": 400,
+          "lineHeight": 1.48,
+          "letterSpacing": "-0.005em"
+        },
+        "body": {
+          "size": "26px",
+          "weight": 400,
+          "lineHeight": 1.58
+        },
+        "kpi": {
+          "size": "156px",
+          "weight": 400,
+          "lineHeight": 1,
+          "letterSpacing": "-0.04em"
+        },
+        "meta": {
+          "size": "17px",
+          "weight": 400,
+          "lineHeight": 1.35,
+          "letterSpacing": "0.02em"
+        },
+        "micro": {
+          "size": "15px",
+          "weight": 400,
+          "lineHeight": 1.3,
+          "letterSpacing": "0.04em"
+        }
       },
       "reading": {
-        "hero": { "size": "72px", "weight": 500, "lineHeight": 1.12, "letterSpacing": "-0.025em" },
-        "display": { "size": "48px", "weight": 500, "lineHeight": 1.18, "letterSpacing": "-0.02em" },
-        "title": { "size": "32px", "weight": 500, "lineHeight": 1.28, "letterSpacing": "-0.01em" },
-        "subtitle": { "size": "24px", "weight": 400, "lineHeight": 1.48 },
-        "body": { "size": "21px", "weight": 400, "lineHeight": 1.55 },
-        "kpi": { "size": "112px", "weight": 400, "lineHeight": 1.02, "letterSpacing": "-0.035em" },
-        "meta": { "size": "16px", "weight": 400, "lineHeight": 1.35, "letterSpacing": "0.02em" },
-        "micro": { "size": "14px", "weight": 400, "lineHeight": 1.3, "letterSpacing": "0.04em" }
+        "hero": {
+          "size": "72px",
+          "weight": 500,
+          "lineHeight": 1.12,
+          "letterSpacing": "-0.025em"
+        },
+        "display": {
+          "size": "48px",
+          "weight": 500,
+          "lineHeight": 1.18,
+          "letterSpacing": "-0.02em"
+        },
+        "title": {
+          "size": "32px",
+          "weight": 500,
+          "lineHeight": 1.28,
+          "letterSpacing": "-0.01em"
+        },
+        "subtitle": {
+          "size": "24px",
+          "weight": 400,
+          "lineHeight": 1.48
+        },
+        "body": {
+          "size": "21px",
+          "weight": 400,
+          "lineHeight": 1.55
+        },
+        "kpi": {
+          "size": "112px",
+          "weight": 400,
+          "lineHeight": 1.02,
+          "letterSpacing": "-0.035em"
+        },
+        "meta": {
+          "size": "16px",
+          "weight": 400,
+          "lineHeight": 1.35,
+          "letterSpacing": "0.02em"
+        },
+        "micro": {
+          "size": "14px",
+          "weight": 400,
+          "lineHeight": 1.3,
+          "letterSpacing": "0.04em"
+        }
       }
     }
   },
@@ -123,14 +208,49 @@
         "edge": "#A4A4AC",
         "mid": "#C3C3C9",
         "lo": "#E0E0E4",
-        "stroke": 1.0
+        "stroke": 1
       },
       "accents": {
-        "blue": { "fill": "#EFF6FF", "fillStrong": "#DBEAFE", "stroke": "#60A5FA", "solid": "#2563EB", "text": "#1D4ED8", "onSolid": "#FFFFFF" },
-        "amber": { "fill": "#FFFBEB", "fillStrong": "#FEF3C7", "stroke": "#F59E0B", "solid": "#D97706", "text": "#B45309", "onSolid": "#FFFFFF" },
-        "emerald": { "fill": "#ECFDF5", "fillStrong": "#D1FAE5", "stroke": "#34D399", "solid": "#059669", "text": "#047857", "onSolid": "#FFFFFF" },
-        "rose": { "fill": "#FFF1F2", "fillStrong": "#FFE4E6", "stroke": "#FB7185", "solid": "#E11D48", "text": "#BE123C", "onSolid": "#FFFFFF" },
-        "violet": { "fill": "#F5F3FF", "fillStrong": "#EDE9FE", "stroke": "#A78BFA", "solid": "#7C3AED", "text": "#6D28D9", "onSolid": "#FFFFFF" }
+        "blue": {
+          "fill": "#EFF6FF",
+          "fillStrong": "#DBEAFE",
+          "stroke": "#60A5FA",
+          "solid": "#2563EB",
+          "text": "#1D4ED8",
+          "onSolid": "#FFFFFF"
+        },
+        "amber": {
+          "fill": "#FFFBEB",
+          "fillStrong": "#FEF3C7",
+          "stroke": "#F59E0B",
+          "solid": "#D97706",
+          "text": "#B45309",
+          "onSolid": "#FFFFFF"
+        },
+        "emerald": {
+          "fill": "#ECFDF5",
+          "fillStrong": "#D1FAE5",
+          "stroke": "#34D399",
+          "solid": "#059669",
+          "text": "#047857",
+          "onSolid": "#FFFFFF"
+        },
+        "rose": {
+          "fill": "#FFF1F2",
+          "fillStrong": "#FFE4E6",
+          "stroke": "#FB7185",
+          "solid": "#E11D48",
+          "text": "#BE123C",
+          "onSolid": "#FFFFFF"
+        },
+        "violet": {
+          "fill": "#F5F3FF",
+          "fillStrong": "#EDE9FE",
+          "stroke": "#A78BFA",
+          "solid": "#7C3AED",
+          "text": "#6D28D9",
+          "onSolid": "#FFFFFF"
+        }
       }
     },
     "dark": {
@@ -156,15 +276,51 @@
         "edge": "#5B5D64",
         "mid": "#3E3E44",
         "lo": "#29292D",
-        "stroke": 1.0
+        "stroke": 1
       },
       "accents": {
-        "blue": { "fill": "rgba(96, 165, 250, 0.16)", "fillStrong": "rgba(96, 165, 250, 0.24)", "stroke": "#60A5FA", "solid": "#3B82F6", "text": "#93C5FD", "onSolid": "#FFFFFF" },
-        "amber": { "fill": "rgba(251, 146, 60, 0.16)", "fillStrong": "rgba(251, 146, 60, 0.24)", "stroke": "#FB923C", "solid": "#F97316", "text": "#FDBA74", "onSolid": "#FFFFFF" },
-        "emerald": { "fill": "rgba(52, 211, 153, 0.15)", "fillStrong": "rgba(52, 211, 153, 0.23)", "stroke": "#34D399", "solid": "#10B981", "text": "#6EE7B7", "onSolid": "#FFFFFF" },
-        "rose": { "fill": "rgba(251, 113, 133, 0.16)", "fillStrong": "rgba(251, 113, 133, 0.24)", "stroke": "#FB7185", "solid": "#F43F5E", "text": "#FDA4AF", "onSolid": "#FFFFFF" },
-        "violet": { "fill": "rgba(167, 139, 250, 0.16)", "fillStrong": "rgba(167, 139, 250, 0.24)", "stroke": "#A78BFA", "solid": "#8B5CF6", "text": "#C4B5FD", "onSolid": "#FFFFFF" }
+        "blue": {
+          "fill": "rgba(96, 165, 250, 0.16)",
+          "fillStrong": "rgba(96, 165, 250, 0.24)",
+          "stroke": "#60A5FA",
+          "solid": "#3B82F6",
+          "text": "#93C5FD",
+          "onSolid": "#FFFFFF"
+        },
+        "amber": {
+          "fill": "rgba(251, 146, 60, 0.16)",
+          "fillStrong": "rgba(251, 146, 60, 0.24)",
+          "stroke": "#FB923C",
+          "solid": "#F97316",
+          "text": "#FDBA74",
+          "onSolid": "#FFFFFF"
+        },
+        "emerald": {
+          "fill": "rgba(52, 211, 153, 0.15)",
+          "fillStrong": "rgba(52, 211, 153, 0.23)",
+          "stroke": "#34D399",
+          "solid": "#10B981",
+          "text": "#6EE7B7",
+          "onSolid": "#FFFFFF"
+        },
+        "rose": {
+          "fill": "rgba(251, 113, 133, 0.16)",
+          "fillStrong": "rgba(251, 113, 133, 0.24)",
+          "stroke": "#FB7185",
+          "solid": "#F43F5E",
+          "text": "#FDA4AF",
+          "onSolid": "#FFFFFF"
+        },
+        "violet": {
+          "fill": "rgba(167, 139, 250, 0.16)",
+          "fillStrong": "rgba(167, 139, 250, 0.24)",
+          "stroke": "#A78BFA",
+          "solid": "#8B5CF6",
+          "text": "#C4B5FD",
+          "onSolid": "#FFFFFF"
+        }
       }
     }
-  }
+  },
+  "_syncedFrom": "vint-design-core/tokens/core-tokens.json"
 }

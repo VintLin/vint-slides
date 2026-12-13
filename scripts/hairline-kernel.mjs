@@ -1,5 +1,7 @@
+// @generated from vint-design-core/kernel/hairline-kernel.mjs — DO NOT EDIT DIRECTLY.
+// Edit upstream in 010_vint-design-core and run: node ../010_vint-design-core/scripts/sync.mjs --sync
 /**
- * vint-slides Hairline 3D Isometric Geometry Kernel (zero presets).
+ * Vint Design Hairline 3D Isometric Geometry Kernel (zero canned presets).
  *
  * Pure orthographic isometric math primitives following @lucasmarkes/hairline:
  *   - Rule 09 (radius): outer rounded ring for silhouette + inset innerRing for dim top crease
@@ -7,12 +9,15 @@
  *   - Rule 04 (accent): bright outside (`hl-hi-plate`), dim inside (`hl-crease`)
  *
  * Exports:
- *   createCamera, fitCamera, proj, facing, rrect, rings, circ, hull, prism,
- *   isoSlab, isoCylinder, isoDot, poly, seg, openPath.
+ *   rad, r2, clamp, poly, seg, openPath,
+ *   createCamera, Cam, proj, unproj, fitCamera, fit, facing,
+ *   rrect, rings, fillet, circ, hull, ringAt, run, prism,
+ *   isoSlab, isoCylinder, isoDot.
  */
 
-const rad = (d) => (d * Math.PI) / 180;
-const r2 = (n) => Math.round(n * 100) / 100;
+export const rad = (d) => (d * Math.PI) / 180;
+export const r2 = (n) => Math.round(n * 100) / 100;
+export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 export const poly = (pts) => "M" + pts.map((p) => `${r2(p[0])} ${r2(p[1])}`).join("L") + "Z";
 export const seg = (a, b) => `M${r2(a[0])} ${r2(a[1])}L${r2(b[0])} ${r2(b[1])}`;
@@ -21,6 +26,11 @@ export const openPath = (pts) => (pts.length < 2 ? "" : "M" + pts.map((p) => `${
 /** Create orthographic isometric camera (default 2:1 view: azDeg=45, k=0.5) */
 export function createCamera({ azDeg = 45, k = 0.5, scale = 1, ox = 0, oy = 0 } = {}) {
   return { az: rad(azDeg), k, S: scale, ox, oy };
+}
+
+/** Positional shorthand for browser/figure callers */
+export function Cam(azDeg = 45, k = 0.5, scale = 1) {
+  return { az: rad(azDeg), k, S: scale, ox: 0, oy: 0 };
 }
 
 export function proj(C) {
@@ -32,6 +42,16 @@ export function proj(C) {
     const Y = x * s + y * c;
     return [C.ox + C.S * X, C.oy + C.S * (Y * C.k - z * zf)];
   };
+}
+
+/** Inverse projection from screen (sx, sy) onto horizontal plane z */
+export function unproj(C, sx, sy, z = 0) {
+  const c = Math.cos(C.az);
+  const s = Math.sin(C.az);
+  const zf = Math.sqrt(1 - C.k * C.k);
+  const X = (sx - C.ox) / C.S;
+  const Y = ((sy - C.oy) / C.S + z * zf) / C.k;
+  return [X * c + Y * s, -X * s + Y * c];
 }
 
 export function fitCamera(C, pts3d, cx, cy) {
@@ -51,8 +71,10 @@ export function fitCamera(C, pts3d, cx, cy) {
   return C;
 }
 
+export const fit = fitCamera;
+
 /** 3D rounded rectangle ring with outward normals (nu, nv) */
-export function rrect(u0, v0, u1, v1, r, n = 8) {
+export function rrect(u0, v0, u1, v1, r = 5, n = 8) {
   r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
   const out = [];
   const corners = [
@@ -82,6 +104,31 @@ export function rings(u0, v0, u1, v1, r = 5, inset = 1.4, n = 8) {
   const outer = rrect(u0, v0, u1, v1, r, n);
   const inner = b > 0.15 ? rrect(u0 + b, v0 + b, u1 - b, v1 - b, Math.max(0.5, r - b), n) : outer;
   return { outer, inner };
+}
+
+/** Fillet any 2D polygon for beveled tabs, notches, or silhouettes */
+export function fillet(pts, radii, steps = 5) {
+  const n = pts.length;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % n];
+    const r = Array.isArray(radii) ? radii[i] : radii;
+    const v1x = p0[0] - p1[0], v1y = p0[1] - p1[1], l1 = Math.hypot(v1x, v1y) || 1;
+    const v2x = p2[0] - p1[0], v2y = p2[1] - p1[1], l2 = Math.hypot(v2x, v2y) || 1;
+    const d = Math.min(r, l1 * 0.45, l2 * 0.45);
+    const ax = p1[0] + (v1x / l1) * d, ay = p1[1] + (v1y / l1) * d;
+    const bx = p1[0] + (v2x / l2) * d, by = p1[1] + (v2y / l2) * d;
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps, mt = 1 - t;
+      out.push([
+        mt * mt * ax + 2 * mt * t * p1[0] + t * t * bx,
+        mt * mt * ay + 2 * mt * t * p1[1] + t * t * by,
+      ]);
+    }
+  }
+  return out;
 }
 
 /** 3D circular ring with outward normals */
@@ -116,7 +163,7 @@ export function hull(input) {
   return lo.concat(up);
 }
 
-const ringAt = (P, ring, z) => ring.map((q) => P(q.u, q.v, z));
+export const ringAt = (P, ring, z) => ring.map((q) => P(q.u, q.v, z));
 
 export function facing(C) {
   const s = Math.sin(C.az);
@@ -124,7 +171,7 @@ export function facing(C) {
   return (q) => q.nu * s + q.nv * c >= -1e-6;
 }
 
-function contiguousRun(ring, keep) {
+export function run(ring, keep) {
   const n = ring.length;
   let start = -1;
   for (let i = 0; i < n; i++) {
@@ -146,15 +193,13 @@ export function prism(P, frontFn, ring, innerRing, z0, z1) {
   const topPts = ringAt(P, ring, z1);
   const botPts = ringAt(P, ring, z0);
   const sil = poly(hull(topPts.concat(botPts)));
-  const frontPts = contiguousRun(innerRing || ring, frontFn);
+  const frontPts = run(innerRing || ring, frontFn);
   const crease = frontPts.length >= 2 ? openPath(ringAt(P, frontPts, z1)) : "";
   const topPoly = poly(topPts);
   return { sil, crease, topPoly };
 }
 
-/**
- * Render a 3D rounded slab with authentic Hairline inset crease (Rule 09).
- */
+/** Render a 3D rounded slab with authentic Hairline inset crease (Rule 09) */
 export function isoSlab(P, frontFn, {
   x0, y0, x1, y1, z0, z1, r = 5, inset = 1.4, steps = 8,
   silClass = "hl-sil",
@@ -194,7 +239,7 @@ export function isoCylinder(P, frontFn, {
 }
 
 /** Render a crisp projected isometric dot (elliptical indicator on a plane) */
-export function isoDot(C, P, x, y, z, radius = 1.8, cls = "hl-hi-dot") {
+export function isoDot(C, P, x, y, z, radius = 1.8, cls = "c-ink") {
   const [cx, cy] = P(x, y, z);
   const rx = r2(radius * C.S);
   const ry = r2(radius * C.S * C.k);

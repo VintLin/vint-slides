@@ -1,0 +1,52 @@
+<section class="slide" data-layout="hub-spoke" data-theme="light" data-recipe="hairline-draw" data-title="A2A 多 Agent 协作">
+  <header class="vs-header" style="margin-bottom: 20px;">
+    <div class="vs-kicker" data-anim="item">11 · AGENT-TO-AGENT PROTOCOL</div>
+    <h2 class="vs-display" data-anim="item">A2A 打破平台孤岛，多专家 Agent 接力办事</h2>
+  </header>
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+    <svg viewBox="0 0 1640 600" width="1640" height="600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-b12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+        </marker>
+        <marker id="arr-e12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+        </marker>
+      </defs>
+
+      <!-- Left: User -->
+      <rect x="44" y="210" width="280" height="164" rx="18" stroke="var(--line-strong)" stroke-width="1.3" data-anim="draw" />
+      <text x="184" y="278" text-anchor="middle" fill="var(--ink)" font-family="var(--font-sans)" font-size="28" font-weight="500">用户</text>
+      <text x="184" y="324" text-anchor="middle" fill="var(--muted)" font-family="var(--font-sans)" font-size="20">规划海滩假期</text>
+
+      <path d="M 324 270 H 468" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b12)" data-anim="draw" />
+      <path d="M 480 314 H 336" stroke="var(--emerald-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-e12)" data-anim="draw" />
+
+      <!-- Center Hub: Concierge Agent -->
+      <rect x="480" y="182" width="380" height="220" rx="20" fill="var(--blue-solid)" stroke="none" />
+      <text x="670" y="244" text-anchor="middle" fill="var(--blue-on-solid)" font-family="var(--font-mono)" font-size="16" opacity="0.88">A2A CLIENT</text>
+      <text x="670" y="300" text-anchor="middle" fill="var(--blue-on-solid)" font-family="var(--font-sans)" font-size="34" font-weight="500">礼宾 Agent</text>
+      <text x="670" y="352" text-anchor="middle" fill="var(--blue-on-solid)" font-family="var(--font-sans)" font-size="20" opacity="0.92">查 Agent 名片 · 委托汇总</text>
+
+      <!-- 3 A2A delegation arrows -->
+      <path d="M 860 292 H 980 V 116 H 1118" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b12)" data-anim="draw" />
+      <path d="M 860 292 H 1118" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b12)" data-anim="draw" />
+      <path d="M 860 292 H 980 V 468 H 1118" stroke="var(--blue-stroke)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-b12)" data-anim="draw" />
+
+      <text x="1044" y="274" text-anchor="middle" fill="var(--blue-text)" font-family="var(--font-mono)" font-size="16">A2A 通信</text>
+
+      <!-- Right: 3 Specialist Agents -->
+      <rect x="1130" y="54" width="466" height="124" rx="16" fill="var(--blue-fill)" stroke="none" />
+      <text x="1172" y="108" fill="var(--blue-text)" font-family="var(--font-sans)" font-size="26" font-weight="500">航空 Agent</text>
+      <text x="1172" y="148" fill="var(--body)" font-family="var(--font-sans)" font-size="19">底层 MCP 调航班 API</text>
+
+      <rect x="1130" y="230" width="466" height="124" rx="16" fill="var(--amber-fill)" stroke="none" />
+      <text x="1172" y="284" fill="var(--amber-text)" font-family="var(--font-sans)" font-size="26" font-weight="500">酒店 Agent</text>
+      <text x="1172" y="324" fill="var(--body)" font-family="var(--font-sans)" font-size="19">底层 MCP 查房态库存</text>
+
+      <rect x="1130" y="406" width="466" height="124" rx="16" fill="var(--emerald-fill)" stroke="none" />
+      <text x="1172" y="460" fill="var(--emerald-text)" font-family="var(--font-sans)" font-size="26" font-weight="500">本地向导 Agent</text>
+      <text x="1172" y="500" fill="var(--body)" font-family="var(--font-sans)" font-size="19">底层 MCP 查本地口碑</text>
+    </svg>
+  </div>
+</section>
