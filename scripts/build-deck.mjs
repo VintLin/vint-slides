@@ -1731,6 +1731,7 @@ ${kernelSrc}
     createCamera, Cam, proj, unproj, fitCamera, fit, facing,
     rrect, rings, fillet, circ, hull, ringAt, run, prism,
     isoSlab, isoCylinder, isoDot,
+    face, quad, depthSort, openBox, rising, extrude, ring, onPlane, shift, fitBoxes,
     spring, stepS, tween, tset, tval, tdone,
   };
 

@@ -23,13 +23,17 @@ Before writing a `<script type="vint-figure">`, lock a 1-line concept with **3 r
 2. **2–3 unmistakable physical features**: Recessed walls (`far`/`near` occlusion), rim thickness, beveled index tabs, leaning tilt (`-12°`), alignment guide pins, finger-pull notch, or floor seams—never bare blocks on a flat slab.
 3. **1 motion variable**: What animates on `enter()` and responds to pointer hover (e.g., card riffle angle + lift, explosion Z-gap, active slide focus).
 
+### State Evolution & Layered Assembly
+
+Keep one mounted 3D drawing across states; move parts along world axes with `HL.shift()` instead of crossfading duplicate drawings. For stacked architecture, assemble from the ground up: the ground layer stays fixed, each upper layer descends onto the layer below, and `HL.fitBoxes()` includes both raised and landed positions. Give each stage a duration proportional to its real work rather than an even split. Live figures follow the same rules as the slide runtime in [`references/motion-recipes.md`](motion-recipes.md#motion-philosophy).
+
 ### Mounting a Live 3D Figure in `slides/sNN.html`
 
 ```html
 <div id="fig-cover" class="vs-motif" data-anim="motif"></div>
 <script type="vint-figure">
 window.VintHairline.mount("#fig-cover", { width: 460, height: 340, label: "Light-table slide deck" }, ({ svg, host, HL }) => {
-  // Build SVG elements with HL.Cam, HL.fit, HL.proj, HL.rings, HL.prism, HL.fillet, HL.mk
+  // Build with HL.createCamera/Cam, HL.fitBoxes, HL.proj, HL.face, HL.quad, HL.depthSort, HL.openBox, HL.rising, HL.extrude, HL.ring, HL.onPlane, HL.shift
   // Drive live 3D motion with HL.spring / HL.stepS or HL.tween / HL.tset / HL.tval
   return {
     enter() { /* trigger 3D entrance choreography */ },

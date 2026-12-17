@@ -23,13 +23,22 @@ Shared zero-preset craft rules enforced across `vint-draw` and `vint-slides`, ad
    - *Blind recognition*: Hide adjacent text—can a stranger identify the subject in 3 seconds?
    - *Physical honesty*: Any floating gap, clipping across focal lines, or tinted fill softening an outer `hl-hi` stroke?
    - *Subtraction*: Would removing any redundant plate make the composition cleaner?
+   - *State extremes*: For data/state-driven drawings, render and inspect **empty, full, and one intermediate state** at target display width; verify mapping, occlusion, clipping, and legibility in all three.
    Fix every "no" before delivering.
 
-## 3. Core Hairline Craft Discipline
+## 3. Core Hairline Craft Discipline (Canonical Default)
 
-1. **Bright outside, dim inside (`rings` inset crease, Rule 09)**:
-   Pair every outer silhouette (`hl-sil` / `hl-hi-plate`) with an inset inner ring (`1.2–1.8u`) for the recessed top crease (`hl-crease`).
+1. **Hairline-first rendering (`0.9px`, single `--hl-plate`, Rule 09)**:
+   Default to pure Hairline craft (`0.9px` strokes, single opaque `--hl-plate` surface—Light `#FFFFFF` / Dark `#111113`—with zero heavy greyscale side slabs). Pair every outer silhouette (`hl-sil` / `hl-hi-plate`) with a dimmed front top crease (`hl-crease`) instead of closing heavy borders around every top face. New primitives (`openBox`, `rising`, `extrude`) expose native Hairline fields (`sil`/`crease` or `body`/`outline`/`crease`) for this default path.
 2. **Single `hi` stroke accent (Rule 04)**:
-   Elevate only the focal element to `hl-hi-plate` (plus optional subtle `--*-fill` tint beneath the stroke). Zero solid black slabs.
+   Elevate only **one** focal element to `hl-hi-plate` / `hl-hi-line` (plus optional subtle `--*-fill` tint beneath the stroke); keep structural walls, rims, and secondary details in `hl-edge-line` / `hl-crease` / `hl-lo-line`. Zero solid black slabs.
 3. **Honest occlusion & open-path stroke rule (Rule 06)**:
-   Paint back-to-front (`far` walls → interior parts → `near` opaque front wall); draw dashed alignment guides behind the plates they support. Use `.hl-sil` / `.hl-*-plate` **only** on closed (`Z`) faces—never pair them with `fill="none"` on open paths (CSS `fill` overrides the SVG attribute and destroys hollow 3D perspective); always use `.hl-edge-line` / `.hl-hi-line` / `.hl-lo-line` / `.hl-crease` for open outlines. Enforced automatically by `scripts/hairline-craft-rules.mjs`.
+   Paint back-to-front (`far` walls → interior parts → `near` opaque front wall, sorted with `depthSort`); draw dashed alignment guides behind the plates they support. Use `.hl-sil` / `.hl-*-plate` **only** on closed (`Z`) faces—never pair them with `fill="none"` on open paths (CSS `fill` overrides the SVG attribute and destroys hollow 3D perspective); always use `.hl-edge-line` / `.hl-hi-line` / `.hl-lo-line` / `.hl-crease` for open outlines. Enforced automatically by `scripts/hairline-craft-rules.mjs`.
+
+## 4. 3D Engineering Hard Stops
+
+1. **World units & primary orientation**: Choose world units so the subject's longest side is ~`100–200u` (units ≠ pixels; let `fitBoxes()` map them). Orient the long side along `+x` and place the most readable face (ports, display, control panel) on the `+y` (left) face.
+2. **`4px` legibility floor**: At the target display width, any repeated part whose projected short side is `< 4px` stops reading as a part. Reduce the count and enlarge parts instead of shipping micro-detail.
+3. **Axis-aligned connectors & enclosure clearance**: Route inter-part connectors along world axes with 90° turns on the ground or a face, painted **before** the solids they join so solid faces cleanly cover their ends. Keep everything inside an `openBox` or under a descending lid strictly within `inside` bounds; split deeply self-occluding concave assemblies (e.g., deep U-channels) into sub-boxes sorted with `depthSort()` rather than one flat `extrude()`.
+4. **Optional shaded-solid Dark safeguard**: Only use three-face greyscale fills (`left` / `right` / `top`) when a hardware/cutaway subject explicitly needs solid shading instead of the default Hairline single-plate look. When doing so on Dark surfaces, never shade by mixing toward light `--ink` (which reads as lit from below); set explicit `top` / `left` / `right` tones and keep `top` brightest (`right` darkest).
+5. **Exploded-view geometry & leaders**: A layer suspended `g` world units above a same-footprint lower layer hides all of it except a **`g`-deep strip along the two front edges**. Place lower-layer detail in that strip or let it rise into the gap, and keep gaps minimal. In an exploded stack, run leaders **sideways** from a label column—never vertically through layers above.

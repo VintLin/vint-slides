@@ -12,6 +12,9 @@
    - Only after runtime init adds `body.motion-ready` are unplayed `[data-anim]` nodes hidden.
    - `#overview` thumbnails, `body.low-power` (`B` key), `prefers-reduced-motion: reduce`, and `?capture=1` always snap immediately to final state (`opacity: 1`, `transform: none`).
 5. **Never clobber CSS transforms**: Always animate elements that do not rely on inline centering `transform: translate(-50%, -50%)`, or wrap the centered element and animate the inner child.
+6. **One drawing across states**: Keep one SVG/part mounted and evolve it between states—never crossfade two drawings of the same object. Move parts along world axes with `HL.shift()`, and recompute path data only when the shape itself changes.
+7. **Assemble from the ground up**: The ground layer never moves. Every upper layer travels only downward onto the layer below, one layer per stage. Frame every layer at both its apart and landed position (`HL.fitBoxes`) so the assembled object lands centered.
+8. **Time stages to the work**: When stages represent real work, assign durations by actual work volume rather than an even split. Use `references/design-tokens.json` motion tokens and preserve instant reduced-motion/capture end states.
 
 ---
 
